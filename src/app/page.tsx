@@ -73,7 +73,7 @@ const ResultDisplay = ({ result }: { result: SearchResult }) => {
                     <XCircle className="h-8 w-8 text-red-500 mb-2" />
                   )}
                   <h4 className="font-semibold">Carry-On</h4>
-                  <Badge variant={item.carry_on === 'Yes' ? 'default' : 'destructive'} className="mt-1">
+                  <Badge variant={item.carry_on === 'Yes' ? 'success' : 'destructive'} className="mt-1">
                     {item.carry_on}
                   </Badge>
                 </div>
@@ -88,7 +88,7 @@ const ResultDisplay = ({ result }: { result: SearchResult }) => {
                     <XCircle className="h-8 w-8 text-red-500 mb-2" />
                   )}
                   <h4 className="font-semibold">Checked Bag</h4>
-                  <Badge variant={item.checked_bag === 'Yes' ? 'default' : 'destructive'} className="mt-1">
+                  <Badge variant={item.checked_bag === 'Yes' ? 'success' : 'destructive'} className="mt-1">
                     {item.checked_bag}
                   </Badge>
                 </div>
