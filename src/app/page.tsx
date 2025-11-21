@@ -48,44 +48,53 @@ const ResultDisplay = ({ result }: { result: SearchResult }) => {
     );
   }
 
-  if (result.type === 'image' && 'allowedInCarryOn' in result) {
+  if (result.type === 'image' && 'items' in result) {
+    const { items, overall_safe, advice } = result;
     return (
       <Card className="animate-in fade-in-50">
         <CardHeader>
           <CardTitle>Item Check Results</CardTitle>
-          <CardDescription>{result.reason}</CardDescription>
+          <CardDescription>{advice}</CardDescription>
         </CardHeader>
-        <CardContent className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <div
-            className={`flex flex-col items-center justify-center p-6 rounded-lg ${
-              result.allowedInCarryOn ? 'bg-green-100/50 dark:bg-green-900/20' : 'bg-red-100/50 dark:bg-red-900/20'
-            }`}
-          >
-            {result.allowedInCarryOn ? (
-              <CheckCircle2 className="h-10 w-10 text-green-500 mb-2" />
-            ) : (
-              <XCircle className="h-10 w-10 text-red-500 mb-2" />
-            )}
-            <h3 className="font-semibold text-lg">Carry-On</h3>
-            <Badge variant={result.allowedInCarryOn ? 'default' : 'destructive'} className="mt-1">
-              {result.allowedInCarryOn ? 'Allowed' : 'Not Allowed'}
-            </Badge>
-          </div>
-          <div
-            className={`flex flex-col items-center justify-center p-6 rounded-lg ${
-              result.allowedInChecked ? 'bg-green-100/50 dark:bg-green-900/20' : 'bg-red-100/50 dark:bg-red-900/20'
-            }`}
-          >
-            {result.allowedInChecked ? (
-              <CheckCircle2 className="h-10 w-10 text-green-500 mb-2" />
-            ) : (
-              <XCircle className="h-10 w-10 text-red-500 mb-2" />
-            )}
-            <h3 className="font-semibold text-lg">Checked Bag</h3>
-            <Badge variant={result.allowedInChecked ? 'default' : 'destructive'} className="mt-1">
-              {result.allowedInChecked ? 'Allowed' : 'Not Allowed'}
-            </Badge>
-          </div>
+        <CardContent className="space-y-4">
+          {items.map((item, index) => (
+            <div key={index} className="p-4 border rounded-lg">
+              <h3 className="font-semibold text-lg">{item.detected_name}</h3>
+              <p className="text-sm text-muted-foreground">{item.notes}</p>
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 mt-4">
+                <div
+                  className={`flex flex-col items-center justify-center p-4 rounded-lg ${
+                    item.carry_on === 'Yes' ? 'bg-green-100/50 dark:bg-green-900/20' : 'bg-red-100/50 dark:bg-red-900/20'
+                  }`}
+                >
+                  {item.carry_on === 'Yes' ? (
+                    <CheckCircle2 className="h-8 w-8 text-green-500 mb-2" />
+                  ) : (
+                    <XCircle className="h-8 w-8 text-red-500 mb-2" />
+                  )}
+                  <h4 className="font-semibold">Carry-On</h4>
+                  <Badge variant={item.carry_on === 'Yes' ? 'default' : 'destructive'} className="mt-1">
+                    {item.carry_on}
+                  </Badge>
+                </div>
+                <div
+                  className={`flex flex-col items-center justify-center p-4 rounded-lg ${
+                    item.checked_bag === 'Yes' ? 'bg-green-100/50 dark:bg-green-900/20' : 'bg-red-100/50 dark:bg-red-900/20'
+                  }`}
+                >
+                  {item.checked_bag === 'Yes' ? (
+                    <CheckCircle2 className="h-8 w-8 text-green-500 mb-2" />
+                  ) : (
+                    <XCircle className="h-8 w-8 text-red-500 mb-2" />
+                  )}
+                  <h4 className="font-semibold">Checked Bag</h4>
+                  <Badge variant={item.checked_bag === 'Yes' ? 'default' : 'destructive'} className="mt-1">
+                    {item.checked_bag}
+                  </Badge>
+                </div>
+              </div>
+            </div>
+          ))}
         </CardContent>
       </Card>
     );
@@ -93,6 +102,7 @@ const ResultDisplay = ({ result }: { result: SearchResult }) => {
 
   return null;
 };
+
 
 export default function Home() {
   const [query, setQuery] = useState('');
