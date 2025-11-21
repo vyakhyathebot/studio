@@ -125,11 +125,11 @@ Respond EXACTLY in this JSON format only (nothing else ever):
       "matched_rule": "Knives",
       "carry_on": "No",
       "checked_bag": "Yes",
-      "notes": "Blade >6cm - prohibited in carry-on"
+      "notes": "Blade >6cm - prohibited in Cabin Bag"
     }
   ],
   "overall_safe": false,
-  "advice": "Put in checked baggage"
+  "advice": "Put in Check-in bag"
 }
 
 Photo to analyze: {{media url=photoDataUri}}
