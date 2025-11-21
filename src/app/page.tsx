@@ -67,7 +67,7 @@ const ResultDisplay = ({ result }: { result: SearchResult }) => {
               <XCircle className="h-10 w-10 text-red-500 mb-2" />
             )}
             <h3 className="font-semibold text-lg">Carry-On</h3>
-            <Badge variant={result.allowedInCarryOn ? 'default' : 'destructive'} className="mt-1 bg-green-500/10 text-green-700 dark:bg-green-500/10 dark:text-green-400 border-green-500/20 data-[state=destructive]:bg-red-500/10 data-[state=destructive]:text-red-700 dark:data-[state=destructive]:bg-red-500/10 dark:data-[state=destructive]:text-red-400 data-[state=destructive]:border-red-500/20">
+            <Badge variant={result.allowedInCarryOn ? 'default' : 'destructive'} className="mt-1">
               {result.allowedInCarryOn ? 'Allowed' : 'Not Allowed'}
             </Badge>
           </div>
@@ -82,7 +82,7 @@ const ResultDisplay = ({ result }: { result: SearchResult }) => {
               <XCircle className="h-10 w-10 text-red-500 mb-2" />
             )}
             <h3 className="font-semibold text-lg">Checked Bag</h3>
-            <Badge variant={result.allowedInChecked ? 'default' : 'destructive'} className="mt-1 bg-green-500/10 text-green-700 dark:bg-green-500/10 dark:text-green-400 border-green-500/20 data-[state=destructive]:bg-red-500/10 data-[state=destructive]:text-red-700 dark:data-[state=destructive]:bg-red-500/10 dark:data-[state=destructive]:text-red-400 data-[state=destructive]:border-red-500/20">
+            <Badge variant={result.allowedInChecked ? 'default' : 'destructive'} className="mt-1">
               {result.allowedInChecked ? 'Allowed' : 'Not Allowed'}
             </Badge>
           </div>
