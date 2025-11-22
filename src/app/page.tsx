@@ -168,7 +168,7 @@ export default function Home() {
           <Button
             type="button"
             variant="default"
-            className="h-16 w-16 flex-shrink-0 rounded-full bg-gray-900 text-white shadow-md transition-transform hover:scale-105"
+            className="h-16 w-16 flex-shrink-0 rounded-full bg-gray-800 text-white shadow-md transition-transform hover:scale-105 hover:bg-gray-700"
             onClick={() => fileInputRef.current?.click()}
             aria-label="Search with an image"
             disabled={isLoading}
@@ -201,7 +201,7 @@ export default function Home() {
                 type="submit"
                 variant="default"
                 size="icon"
-                className="absolute right-2 top-1/2 h-12 w-12 -translate-y-1/2 rounded-full bg-gray-900 text-white shadow-md transition-transform hover:scale-105"
+                className="absolute right-2 top-1/2 h-12 w-12 -translate-y-1/2 rounded-full bg-gray-800 text-white shadow-md transition-transform hover:scale-105 hover:bg-gray-700"
                 aria-label="Submit search"
                 disabled={isLoading || (!query.trim() && !isLoading)}
               >
