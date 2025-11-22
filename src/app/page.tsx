@@ -168,12 +168,12 @@ export default function Home() {
           <Button
             type="button"
             variant="ghost"
-            className="h-14 w-14 flex-shrink-0 rounded-full bg-white/80 p-0 text-gray-500 shadow-lg backdrop-blur-sm hover:text-gray-900"
+            className="h-14 w-14 flex-shrink-0 rounded-full bg-white/80 p-1 text-gray-500 shadow-lg backdrop-blur-sm hover:text-gray-900"
             onClick={() => fileInputRef.current?.click()}
             aria-label="Search with an image"
             disabled={isLoading}
           >
-            <Camera className="h-8 w-8" />
+            <Camera className="h-12 w-12" />
           </Button>
           <form onSubmit={handleTextSearch} className="w-full">
             <div className="relative w-full rounded-full border border-gray-200 bg-white/80 shadow-lg backdrop-blur-sm">
