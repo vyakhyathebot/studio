@@ -168,7 +168,7 @@ export default function Home() {
           <Button
             type="button"
             variant="ghost"
-            className="h-14 w-14 flex-shrink-0 rounded-full bg-white/80 p-1 text-gray-500 shadow-lg backdrop-blur-sm hover:text-gray-900"
+            className="h-16 w-16 flex-shrink-0 rounded-full bg-white/80 text-gray-500 shadow-lg backdrop-blur-sm hover:text-gray-900"
             onClick={() => fileInputRef.current?.click()}
             aria-label="Search with an image"
             disabled={isLoading}
@@ -182,7 +182,7 @@ export default function Home() {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder={animatedPlaceholder}
-                className="h-14 w-full rounded-full border-none bg-transparent px-6 pr-24 text-lg text-gray-900 focus-visible:ring-0 focus-visible:ring-offset-0"
+                className="h-16 w-full rounded-full border-none bg-transparent px-6 pr-24 text-lg text-gray-900 focus-visible:ring-0 focus-visible:ring-offset-0"
                 disabled={isLoading}
               />
               {query && !isLoading && (
@@ -190,7 +190,7 @@ export default function Home() {
                   type="button"
                   variant="ghost"
                   size="icon"
-                  className="absolute right-[4.5rem] top-1/2 h-10 w-10 -translate-y-1/2 rounded-full text-gray-500 hover:text-gray-900"
+                  className="absolute right-[5.5rem] top-1/2 h-10 w-10 -translate-y-1/2 rounded-full text-gray-500 hover:text-gray-900"
                   onClick={clearSearch}
                   aria-label="Clear search"
                 >
@@ -201,7 +201,7 @@ export default function Home() {
                 type="submit"
                 variant="default"
                 size="icon"
-                className="absolute right-1.5 top-1/2 h-11 w-11 -translate-y-1/2 rounded-full bg-gray-900 text-white shadow-md transition-transform hover:scale-105"
+                className="absolute right-2 top-1/2 h-12 w-12 -translate-y-1/2 rounded-full bg-gray-900 text-white shadow-md transition-transform hover:scale-105"
                 aria-label="Submit search"
                 disabled={isLoading || (!query.trim() && !isLoading)}
               >
