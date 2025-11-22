@@ -175,43 +175,41 @@ export default function Home() {
           >
             <Camera className="h-12 w-12" />
           </Button>
-          <form onSubmit={handleTextSearch} className="w-full">
-            <div className="relative w-full rounded-full border border-gray-200 bg-white/80 shadow-lg backdrop-blur-sm">
-              <Input
-                type="text"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder={animatedPlaceholder}
-                className="h-16 w-full rounded-full border-none bg-transparent px-6 pr-24 text-lg text-gray-900 focus-visible:ring-0 focus-visible:ring-offset-0"
-                disabled={isLoading}
-              />
-              {query && !isLoading && (
-                <Button
-                  type="button"
-                  variant="ghost"
-                  size="icon"
-                  className="absolute right-[5.5rem] top-1/2 h-10 w-10 -translate-y-1/2 rounded-full text-gray-500 hover:text-gray-900"
-                  onClick={clearSearch}
-                  aria-label="Clear search"
-                >
-                  <X className="h-5 w-5" />
-                </Button>
-              )}
+          <form onSubmit={handleTextSearch} className="relative w-full">
+            <Input
+              type="text"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder={animatedPlaceholder}
+              className="h-16 w-full rounded-full border border-gray-200 bg-white/80 px-6 pr-24 text-lg text-gray-900 shadow-lg backdrop-blur-sm focus-visible:ring-0 focus-visible:ring-offset-0"
+              disabled={isLoading}
+            />
+            {query && !isLoading && (
               <Button
-                type="submit"
-                variant="default"
+                type="button"
+                variant="ghost"
                 size="icon"
-                className="absolute right-2 top-1/2 h-12 w-12 -translate-y-1/2 rounded-full bg-gray-500 text-white shadow-md transition-transform hover:scale-105 hover:bg-gray-600"
-                aria-label="Submit search"
-                disabled={isLoading || (!query.trim() && !isLoading)}
+                className="absolute right-14 top-1/2 h-10 w-10 -translate-y-1/2 rounded-full text-gray-500 hover:text-gray-900"
+                onClick={clearSearch}
+                aria-label="Clear search"
               >
-                {isLoading ? (
-                  <Loader2 className="h-6 w-6 animate-spin" />
-                ) : (
-                  <Search className="h-6 w-6" />
-                )}
+                <X className="h-5 w-5" />
               </Button>
-            </div>
+            )}
+            <Button
+              type="submit"
+              variant="ghost"
+              size="icon"
+              className="absolute right-2 top-1/2 h-12 w-12 -translate-y-1/2 rounded-full text-gray-500 transition-transform hover:scale-105 hover:text-gray-800"
+              aria-label="Submit search"
+              disabled={isLoading || (!query.trim() && !isLoading)}
+            >
+              {isLoading ? (
+                <Loader2 className="h-6 w-6 animate-spin" />
+              ) : (
+                <Search className="h-6 w-6" />
+              )}
+            </Button>
           </form>
         </div>
         <input
