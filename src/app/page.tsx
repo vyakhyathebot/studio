@@ -164,63 +164,65 @@ export default function Home() {
         </h1>
         <p className="mt-2 text-lg text-gray-600">Doubt to Destination.</p>
 
-        <form onSubmit={handleTextSearch} className="mt-8 w-full max-w-3xl">
-          <div className="relative w-full rounded-full border border-gray-200 bg-white/80 shadow-lg backdrop-blur-sm">
-            <Input
-              type="text"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder={animatedPlaceholder}
-              className="h-16 w-full rounded-full border-none bg-transparent px-6 pr-24 text-lg text-gray-900 focus-visible:ring-0 focus-visible:ring-offset-0"
-              disabled={isLoading}
-            />
-            {query && !isLoading && (
-              <Button
-                type="button"
-                variant="ghost"
-                size="icon"
-                className="absolute right-[4.5rem] top-1/2 h-10 w-10 -translate-y-1/2 rounded-full text-gray-500 hover:text-gray-900"
-                onClick={clearSearch}
-                aria-label="Clear search"
-              >
-                <X className="h-5 w-5" />
-              </Button>
-            )}
-            <Button
-              type="submit"
-              variant="default"
-              size="icon"
-              className="absolute right-2 top-1/2 h-12 w-12 -translate-y-1/2 rounded-full bg-gray-900 text-white shadow-md transition-transform hover:scale-105"
-              aria-label="Submit search"
-              disabled={isLoading || (!query.trim() && !isLoading)}
-            >
-              {isLoading ? (
-                <Loader2 className="h-6 w-6 animate-spin" />
-              ) : (
-                <Search className="h-6 w-6" />
+        <div className="mt-8 flex w-full max-w-3xl items-center gap-2">
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon"
+            className="h-16 w-16 flex-shrink-0 rounded-full bg-white/80 text-gray-500 shadow-lg backdrop-blur-sm hover:text-gray-900"
+            onClick={() => fileInputRef.current?.click()}
+            aria-label="Search with an image"
+            disabled={isLoading}
+          >
+            <Camera className="h-8 w-8" />
+          </Button>
+          <form onSubmit={handleTextSearch} className="w-full">
+            <div className="relative w-full rounded-full border border-gray-200 bg-white/80 shadow-lg backdrop-blur-sm">
+              <Input
+                type="text"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder={animatedPlaceholder}
+                className="h-16 w-full rounded-full border-none bg-transparent px-6 pr-24 text-lg text-gray-900 focus-visible:ring-0 focus-visible:ring-offset-0"
+                disabled={isLoading}
+              />
+              {query && !isLoading && (
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="icon"
+                  className="absolute right-[4.5rem] top-1/2 h-10 w-10 -translate-y-1/2 rounded-full text-gray-500 hover:text-gray-900"
+                  onClick={clearSearch}
+                  aria-label="Clear search"
+                >
+                  <X className="h-5 w-5" />
+                </Button>
               )}
-            </Button>
-            <input
-              type="file"
-              ref={fileInputRef}
-              onChange={handleFileChange}
-              className="hidden"
-              accept="image/*"
-              disabled={isLoading}
-            />
-          </div>
-        </form>
-        <Button
-          type="button"
-          variant="ghost"
-          size="icon"
-          className="mt-4 h-16 w-16 rounded-full text-gray-500 hover:text-gray-900 bg-white/80 shadow-lg backdrop-blur-sm"
-          onClick={() => fileInputRef.current?.click()}
-          aria-label="Search with an image"
+              <Button
+                type="submit"
+                variant="default"
+                size="icon"
+                className="absolute right-2 top-1/2 h-12 w-12 -translate-y-1/2 rounded-full bg-gray-900 text-white shadow-md transition-transform hover:scale-105"
+                aria-label="Submit search"
+                disabled={isLoading || (!query.trim() && !isLoading)}
+              >
+                {isLoading ? (
+                  <Loader2 className="h-6 w-6 animate-spin" />
+                ) : (
+                  <Search className="h-6 w-6" />
+                )}
+              </Button>
+            </div>
+          </form>
+        </div>
+        <input
+          type="file"
+          ref={fileInputRef}
+          onChange={handleFileChange}
+          className="hidden"
+          accept="image/*"
           disabled={isLoading}
-        >
-          <Camera className="h-8 w-8" />
-        </Button>
+        />
 
         <div className="mt-8 w-full text-left">
           {isLoading && <LoadingSkeleton />}
