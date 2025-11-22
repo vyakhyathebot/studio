@@ -9,7 +9,7 @@ import { CheckCircle2, Info, XCircle } from 'lucide-react';
 import React, { useState } from 'react';
 
 type SearchResult = (AnswerTravelQueryOutput | ImageBasedItemCheckOutput) & { type: 'text' | 'image' };
-type Item = ImageBasedItemCheckOutput['items'][0];
+type Item = AnswerTravelQueryOutput['items'][0];
 
 const FlippableCard = ({ item }: { item: Item }) => {
   const [isFlipped, setIsFlipped] = useState(false);
@@ -79,20 +79,7 @@ const FlippableCard = ({ item }: { item: Item }) => {
 };
 
 const ResultDisplay = ({ result }: { result: SearchResult }) => {
-  if (result.type === 'text' && 'answer' in result) {
-    return (
-      <Card className="animate-in fade-in-50">
-        <CardHeader>
-          <CardTitle>Your Answer</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <p className="leading-relaxed">{result.answer}</p>
-        </CardContent>
-      </Card>
-    );
-  }
-
-  if (result.type === 'image' && 'items' in result) {
+  if (result && 'items' in result) {
     const { items, advice } = result;
     return (
       <Card className="animate-in fade-in-50">

@@ -2,18 +2,16 @@
 
 import { answerTravelQuery, AnswerTravelQueryOutput } from '@/ai/flows/answer-travel-query';
 import { imageBasedItemCheck, ImageBasedItemCheckOutput } from '@/ai/flows/image-based-item-check';
-import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useToast } from '@/hooks/use-toast';
-import { Camera, CheckCircle2, Loader2, Search, X, XCircle, Info } from 'lucide-react';
+import { Camera, Loader2, Search, X } from 'lucide-react';
 import React, { Suspense, useEffect, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 
 type SearchResult = (AnswerTravelQueryOutput | ImageBasedItemCheckOutput) & { type: 'text' | 'image' };
-type Item = ImageBasedItemCheckOutput['items'][0];
 
 const placeholders = [
   'Can I bring a power bank?',
@@ -159,20 +157,20 @@ export default function Home() {
   };
 
   return (
-    <main className="flex min-h-screen w-full flex-col items-center justify-center p-4">
+    <main className="flex min-h-screen w-full flex-col items-center justify-center bg-gray-50 p-4 font-body">
       <div className="flex w-full max-w-5xl flex-col items-center text-center">
-        <h1 className="font-headline text-4xl font-bold tracking-tighter sm:text-5xl md:text-6xl">
+        <h1 className="font-headline text-4xl font-bold tracking-tight text-gray-900 sm:text-5xl md:text-6xl">
           Airport
         </h1>
-        <p className="mt-2 text-lg text-muted-foreground">Doubt to Destination.</p>
+        <p className="mt-2 text-lg text-gray-600">Doubt to Destination.</p>
 
         <form onSubmit={handleTextSearch} className="mt-8 w-full max-w-3xl">
-          <div className="relative w-full rounded-full shadow-lg bg-background/80 backdrop-blur-sm border">
+          <div className="relative w-full rounded-full border border-gray-200 bg-white/80 shadow-lg backdrop-blur-sm">
             <Button
               type="button"
               variant="ghost"
               size="icon"
-              className="absolute left-2 top-1/2 -translate-y-1/2 h-12 w-12 rounded-full text-muted-foreground hover:text-primary"
+              className="absolute left-2 top-1/2 h-12 w-12 -translate-y-1/2 rounded-full text-gray-500 hover:text-gray-900"
               onClick={() => fileInputRef.current?.click()}
               aria-label="Search with an image"
               disabled={isLoading}
@@ -184,7 +182,7 @@ export default function Home() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={animatedPlaceholder}
-              className="h-20 w-full rounded-full border-none bg-transparent pl-16 pr-28 text-lg focus-visible:ring-0 focus-visible:ring-offset-0"
+              className="h-20 w-full rounded-full border-none bg-transparent pl-16 pr-28 text-lg text-gray-900 focus-visible:ring-0 focus-visible:ring-offset-0"
               disabled={isLoading}
             />
             {query && !isLoading && (
@@ -192,7 +190,7 @@ export default function Home() {
                 type="button"
                 variant="ghost"
                 size="icon"
-                className="absolute right-[5.5rem] top-1/2 -translate-y-1/2 h-10 w-10 rounded-full text-muted-foreground hover:text-primary"
+                className="absolute right-[5.5rem] top-1/2 h-10 w-10 -translate-y-1/2 rounded-full text-gray-500 hover:text-gray-900"
                 onClick={clearSearch}
                 aria-label="Clear search"
               >
@@ -203,7 +201,7 @@ export default function Home() {
               type="submit"
               variant="default"
               size="icon"
-              className="absolute right-3 top-1/2 -translate-y-1/2 h-14 w-14 rounded-full bg-primary text-primary-foreground shadow-md transition-transform hover:scale-105"
+              className="absolute right-3 top-1/2 h-14 w-14 -translate-y-1/2 rounded-full bg-gray-900 text-white shadow-md transition-transform hover:scale-105"
               aria-label="Submit search"
               disabled={isLoading || (!query.trim() && !isLoading)}
             >
