@@ -84,3 +84,22 @@ body {
     transform: rotateY(180deg);
   }
 }
+
+@layer utilities {
+  @keyframes slide-in-bounce {
+    0% {
+      transform: translateX(-100vw);
+      opacity: 0;
+    }
+    60% {
+      transform: translateX(10px);
+      opacity: 1;
+    }
+    80% {
+      transform: translateX(-5px);
+    }
+    100% {
+      transform: translateX(0);
+    }
+  }
+}

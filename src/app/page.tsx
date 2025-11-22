@@ -168,7 +168,7 @@ export default function Home() {
           <Button
             type="button"
             variant="default"
-            className="h-16 w-16 flex-shrink-0 rounded-full bg-gray-500 text-white shadow-md transition-transform hover:scale-105 hover:bg-gray-600"
+            className="h-16 w-16 flex-shrink-0 rounded-full bg-gray-500 text-white shadow-md transition-transform hover:scale-105 hover:bg-gray-600 animate-slide-in-bounce"
             onClick={() => fileInputRef.current?.click()}
             aria-label="Search with an image"
             disabled={isLoading}
@@ -181,7 +181,7 @@ export default function Home() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={animatedPlaceholder}
-              className="h-16 w-full rounded-full border border-gray-200 bg-white/80 px-6 pr-24 text-lg text-gray-900 shadow-lg backdrop-blur-sm focus-visible:ring-0 focus-visible:ring-offset-0"
+              className="h-16 w-full rounded-full border border-gray-200 bg-white/80 px-6 pr-16 text-lg text-gray-900 shadow-lg backdrop-blur-sm focus-visible:ring-0 focus-visible:ring-offset-0"
               disabled={isLoading}
             />
             {query && !isLoading && (
