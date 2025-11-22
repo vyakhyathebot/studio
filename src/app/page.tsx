@@ -166,23 +166,12 @@ export default function Home() {
 
         <form onSubmit={handleTextSearch} className="mt-8 w-full max-w-3xl">
           <div className="relative w-full rounded-full border border-gray-200 bg-white/80 shadow-lg backdrop-blur-sm">
-            <Button
-              type="button"
-              variant="ghost"
-              size="icon"
-              className="absolute left-2 top-1/2 h-12 w-12 -translate-y-1/2 rounded-full text-gray-500 hover:text-gray-900"
-              onClick={() => fileInputRef.current?.click()}
-              aria-label="Search with an image"
-              disabled={isLoading}
-            >
-              <Camera className="h-6 w-6" />
-            </Button>
             <Input
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={animatedPlaceholder}
-              className="h-16 w-full rounded-full border-none bg-transparent pl-16 pr-24 text-lg text-gray-900 focus-visible:ring-0 focus-visible:ring-offset-0"
+              className="h-16 w-full rounded-full border-none bg-transparent px-6 pr-24 text-lg text-gray-900 focus-visible:ring-0 focus-visible:ring-offset-0"
               disabled={isLoading}
             />
             {query && !isLoading && (
@@ -221,6 +210,17 @@ export default function Home() {
             />
           </div>
         </form>
+        <Button
+          type="button"
+          variant="ghost"
+          size="icon"
+          className="mt-4 h-16 w-16 rounded-full text-gray-500 hover:text-gray-900 bg-white/80 shadow-lg backdrop-blur-sm"
+          onClick={() => fileInputRef.current?.click()}
+          aria-label="Search with an image"
+          disabled={isLoading}
+        >
+          <Camera className="h-8 w-8" />
+        </Button>
 
         <div className="mt-8 w-full text-left">
           {isLoading && <LoadingSkeleton />}
