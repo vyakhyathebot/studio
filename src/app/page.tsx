@@ -8,10 +8,11 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Input } from '@/components/ui/input';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useToast } from '@/hooks/use-toast';
-import { Camera, CheckCircle2, Loader2, Search, X, XCircle } from 'lucide-react';
+import { Camera, CheckCircle2, Loader2, Search, X, XCircle, Info } from 'lucide-react';
 import React, { useEffect, useRef, useState } from 'react';
 
 type SearchResult = (AnswerTravelQueryOutput | ImageBasedItemCheckOutput) & { type: 'text' | 'image' };
+type Item = ImageBasedItemCheckOutput['items'][0];
 
 const placeholders = [
   'Can I bring a power bank?',
@@ -34,34 +35,24 @@ const LoadingSkeleton = () => (
   </Card>
 );
 
-const ResultDisplay = ({ result }: { result: SearchResult }) => {
-  if (result.type === 'text' && 'answer' in result) {
-    return (
-      <Card className="animate-in fade-in-50">
-        <CardHeader>
-          <CardTitle>Your Answer</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <p className="leading-relaxed">{result.answer}</p>
-        </CardContent>
-      </Card>
-    );
-  }
+const FlippableCard = ({ item }: { item: Item }) => {
+  const [isFlipped, setIsFlipped] = useState(false);
 
-  if (result.type === 'image' && 'items' in result) {
-    const { items, overall_safe, advice } = result;
-    return (
-      <Card className="animate-in fade-in-50">
-        <CardHeader>
-          <CardTitle>Item Check Results</CardTitle>
-          <CardDescription>{advice}</CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          {items.map((item, index) => (
-            <div key={index} className="p-4 border rounded-lg">
-              <h3 className="font-semibold text-lg">{item.detected_name}</h3>
-              <p className="text-sm text-muted-foreground">{item.notes}</p>
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 mt-4">
+  return (
+    <div className={`flip-card ${isFlipped ? 'flipped' : ''}`} onClick={() => setIsFlipped(!isFlipped)}>
+      <div className="flip-card-inner relative" style={{ height: '230px' }}>
+        <div className="flip-card-front">
+          <Card className="h-full">
+            <CardHeader>
+              <CardTitle className="flex justify-between items-start">
+                <span>{item.detected_name}</span>
+                <Button variant="ghost" size="icon" className="h-6 w-6 -mr-2 -mt-2">
+                  <Info className="h-5 w-5 text-muted-foreground" />
+                </Button>
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="grid grid-cols-2 gap-4">
                 <div
                   className={`flex flex-col items-center justify-center p-4 rounded-lg ${
                     item.carry_on === 'Yes' ? 'bg-green-100/50 dark:bg-green-900/20' : 'bg-red-100/50 dark:bg-red-900/20'
@@ -93,7 +84,50 @@ const ResultDisplay = ({ result }: { result: SearchResult }) => {
                   </Badge>
                 </div>
               </div>
-            </div>
+            </CardContent>
+          </Card>
+        </div>
+        <div className="flip-card-back">
+          <Card className="h-full flex flex-col justify-center items-center">
+            <CardContent className="text-center">
+              <CardTitle className="mb-2">Rule</CardTitle>
+              <p className="text-lg leading-relaxed text-muted-foreground">
+                {item.notes || 'No specific rule provided.'}
+              </p>
+            </CardContent>
+          </Card>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+
+const ResultDisplay = ({ result }: { result: SearchResult }) => {
+  if (result.type === 'text' && 'answer' in result) {
+    return (
+      <Card className="animate-in fade-in-50">
+        <CardHeader>
+          <CardTitle>Your Answer</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <p className="leading-relaxed">{result.answer}</p>
+        </CardContent>
+      </Card>
+    );
+  }
+
+  if (result.type === 'image' && 'items' in result) {
+    const { items, advice } = result;
+    return (
+      <Card className="animate-in fade-in-50">
+        <CardHeader>
+          <CardTitle>Item Check Results</CardTitle>
+          <CardDescription>{advice}</CardDescription>
+        </CardHeader>
+        <CardContent className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          {items.map((item, index) => (
+            <FlippableCard key={index} item={item} />
           ))}
         </CardContent>
       </Card>
@@ -224,13 +258,13 @@ export default function Home() {
 
   return (
     <main className="flex min-h-screen w-full flex-col items-center justify-center p-4">
-      <div className="flex w-full max-w-3xl flex-col items-center text-center">
+      <div className="flex w-full max-w-5xl flex-col items-center text-center">
         <h1 className="font-headline text-4xl font-bold tracking-tighter sm:text-5xl md:text-6xl">
           Airport
         </h1>
         <p className="mt-2 text-lg text-muted-foreground">Doubt to Destination.</p>
 
-        <form onSubmit={handleTextSearch} className="mt-8 w-full">
+        <form onSubmit={handleTextSearch} className="mt-8 w-full max-w-3xl">
           <div className="relative w-full rounded-full shadow-lg bg-background/80 backdrop-blur-sm border">
             <Button
               type="button"
