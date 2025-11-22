@@ -167,8 +167,8 @@ export default function Home() {
         <div className="mt-8 flex w-full max-w-xl items-center gap-2">
           <Button
             type="button"
-            variant="ghost"
-            className="h-16 w-16 flex-shrink-0 rounded-full bg-white/80 text-gray-500 shadow-lg backdrop-blur-sm hover:text-gray-900"
+            variant="default"
+            className="h-16 w-16 flex-shrink-0 rounded-full bg-gray-900 text-white shadow-md transition-transform hover:scale-105"
             onClick={() => fileInputRef.current?.click()}
             aria-label="Search with an image"
             disabled={isLoading}
