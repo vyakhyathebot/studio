@@ -164,7 +164,7 @@ export default function Home() {
         </h1>
         <p className="mt-2 text-lg text-gray-600">Doubt to Destination.</p>
 
-        <div className="mt-8 flex w-full max-w-3xl items-center gap-2">
+        <div className="mt-8 flex w-full max-w-2xl items-center gap-2">
           <Button
             type="button"
             variant="ghost"
@@ -174,7 +174,7 @@ export default function Home() {
             aria-label="Search with an image"
             disabled={isLoading}
           >
-            <Camera className="h-8 w-8" />
+            <Camera className="h-10 w-10" />
           </Button>
           <form onSubmit={handleTextSearch} className="w-full">
             <div className="relative w-full rounded-full border border-gray-200 bg-white/80 shadow-lg backdrop-blur-sm">
