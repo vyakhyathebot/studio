@@ -170,19 +170,19 @@ export default function Home() {
               type="button"
               variant="ghost"
               size="icon"
-              className="absolute left-2 top-1/2 h-12 w-12 -translate-y-1/2 rounded-full text-gray-500 hover:text-gray-900"
+              className="absolute left-2 top-1/2 h-16 w-16 -translate-y-1/2 rounded-full text-gray-500 hover:text-gray-900"
               onClick={() => fileInputRef.current?.click()}
               aria-label="Search with an image"
               disabled={isLoading}
             >
-              <Camera className="h-16 w-16" />
+              <Camera className="h-12 w-12" />
             </Button>
             <Input
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={animatedPlaceholder}
-              className="h-20 w-full rounded-full border-none bg-transparent pl-16 pr-28 text-lg text-gray-900 focus-visible:ring-0 focus-visible:ring-offset-0"
+              className="h-20 w-full rounded-full border-none bg-transparent pl-20 pr-28 text-lg text-gray-900 focus-visible:ring-0 focus-visible:ring-offset-0"
               disabled={isLoading}
             />
             {query && !isLoading && (
