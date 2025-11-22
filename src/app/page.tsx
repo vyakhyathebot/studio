@@ -170,19 +170,19 @@ export default function Home() {
               type="button"
               variant="ghost"
               size="icon"
-              className="absolute left-2 top-1/2 h-16 w-16 -translate-y-1/2 rounded-full text-gray-500 hover:text-gray-900"
+              className="absolute left-2 top-1/2 h-12 w-12 -translate-y-1/2 rounded-full text-gray-500 hover:text-gray-900"
               onClick={() => fileInputRef.current?.click()}
               aria-label="Search with an image"
               disabled={isLoading}
             >
-              <Camera className="h-10 w-10" />
+              <Camera className="h-6 w-6" />
             </Button>
             <Input
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={animatedPlaceholder}
-              className="h-20 w-full rounded-full border-none bg-transparent pl-20 pr-28 text-lg text-gray-900 focus-visible:ring-0 focus-visible:ring-offset-0"
+              className="h-16 w-full rounded-full border-none bg-transparent pl-16 pr-24 text-lg text-gray-900 focus-visible:ring-0 focus-visible:ring-offset-0"
               disabled={isLoading}
             />
             {query && !isLoading && (
@@ -190,7 +190,7 @@ export default function Home() {
                 type="button"
                 variant="ghost"
                 size="icon"
-                className="absolute right-[5.5rem] top-1/2 h-10 w-10 -translate-y-1/2 rounded-full text-gray-500 hover:text-gray-900"
+                className="absolute right-[4.5rem] top-1/2 h-10 w-10 -translate-y-1/2 rounded-full text-gray-500 hover:text-gray-900"
                 onClick={clearSearch}
                 aria-label="Clear search"
               >
@@ -201,7 +201,7 @@ export default function Home() {
               type="submit"
               variant="default"
               size="icon"
-              className="absolute right-3 top-1/2 h-14 w-14 -translate-y-1/2 rounded-full bg-gray-900 text-white shadow-md transition-transform hover:scale-105"
+              className="absolute right-2 top-1/2 h-12 w-12 -translate-y-1/2 rounded-full bg-gray-900 text-white shadow-md transition-transform hover:scale-105"
               aria-label="Submit search"
               disabled={isLoading || (!query.trim() && !isLoading)}
             >
