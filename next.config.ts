@@ -30,6 +30,12 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  experimental: {
+    // This is the beginning of the experimental object
+    allowedDevOrigins: [
+      'https://6000-firebase-airport-2-1763831247408.cluster-ubrd2huk7jh6otbgyei4h62ope.cloudworkstations.dev',
+    ],
+  },
 };
 
 export default nextConfig;
