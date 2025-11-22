@@ -175,7 +175,7 @@ export default function Home() {
               aria-label="Search with an image"
               disabled={isLoading}
             >
-              <Camera className="h-12 w-12" />
+              <Camera className="h-10 w-10" />
             </Button>
             <Input
               type="text"
