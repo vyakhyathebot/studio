@@ -197,7 +197,7 @@ export default function Home() {
                 <Camera className="h-12 w-12 animate-flip-horizontal-once" />
               </Button>
             </PopoverTrigger>
-            <PopoverContent side="left" align="center" className="w-auto">
+            <PopoverContent side="left" align="center" className="w-auto bg-transparent border-none shadow-none p-0">
               <div className="flex flex-col gap-2">
                 <Button
                   variant="outline"
