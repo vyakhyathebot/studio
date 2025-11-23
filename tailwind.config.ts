@@ -93,12 +93,12 @@ export default {
             transform: 'translateX(-200px)',
             opacity: '0',
           },
-          '70%': {
-            transform: 'translateX(10px)',
+          '60%': {
+            transform: 'translateX(20px)',
             opacity: '1',
           },
-          '85%': {
-            transform: 'translateX(-5px)',
+          '80%': {
+            transform: 'translateX(-10px)',
           },
           '100%': {
             transform: 'translateX(0)',
