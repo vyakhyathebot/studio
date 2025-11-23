@@ -112,6 +112,16 @@ export default {
             transform: 'rotateY(360deg)',
           },
         },
+        'slide-in-right': {
+          '0%': {
+            transform: 'translateX(100vw)',
+            opacity: '0',
+          },
+          '100%': {
+            transform: 'translateX(0)',
+            opacity: '1',
+          },
+        },
       },
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
@@ -119,6 +129,7 @@ export default {
         'slide-in-bounce': 'slide-in-bounce 1s ease-out forwards',
         'flip-horizontal-once':
           'flip-horizontal-once 1.5s ease-out 1.5s 1 forwards',
+        'slide-in-right': 'slide-in-right 0.7s ease-out forwards',
       },
     },
   },

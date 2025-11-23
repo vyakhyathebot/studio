@@ -7,7 +7,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useToast } from '@/hooks/use-toast';
-import { Camera, Loader2, Search, X, Upload, ArrowLeft } from 'lucide-react';
+import { Camera, Loader2, Search, X, Upload, ArrowLeft, Ticket, Briefcase, Backpack, Luggage, User, Shield, Clock, UserCheck, PlaneTakeoff, Plane, PlaneLanding, BaggageClaim, Building2, Globe, MapPin } from 'lucide-react';
 import React, { Suspense, useEffect, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
@@ -23,12 +23,24 @@ const placeholders = [
   'Is my laptop allowed in checked baggage?',
 ];
 
+const iconComponents = [Ticket, Briefcase, Backpack, Luggage, User, Shield, Clock, UserCheck, PlaneTakeoff, Plane, PlaneLanding, BaggageClaim, Building2, Globe, MapPin];
+
 const LoadingScreen = () => (
-  <div className="flex flex-col items-center justify-center min-h-screen w-full">
-    <Loader2 className="h-12 w-12 animate-spin text-gray-500" />
-    <p className="mt-4 text-lg text-gray-600">Checking regulations...</p>
-  </div>
-);
+    <div className="flex min-h-screen w-full flex-col items-center justify-center bg-white p-4 overflow-hidden">
+      <div className="flex items-center space-x-4">
+        {iconComponents.map((Icon, index) => (
+          <div
+            key={index}
+            className="animate-[slide-in-right_1s_ease-out_forwards]"
+            style={{ animationDelay: `${index * 100}ms`, opacity: 0 }}
+          >
+            <Icon className="h-8 w-8 text-gray-500" />
+          </div>
+        ))}
+      </div>
+      <p className="mt-8 text-lg text-gray-600 animate-pulse">Checking regulations...</p>
+    </div>
+  );
 
 const ResultDisplay = dynamic(() => import('@/components/ResultDisplay'), {
   loading: () => <LoadingSkeleton />,
