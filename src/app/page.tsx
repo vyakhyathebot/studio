@@ -1,3 +1,4 @@
+
 'use client';
 
 import { answerTravelQuery, AnswerTravelQueryOutput } from '@/ai/flows/answer-travel-query';
@@ -12,6 +13,7 @@ import React, { Suspense, useEffect, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import TakePhoto from '@/components/TakePhoto';
+import { imageCompressionService } from '@/lib/image-compression';
 
 type SearchResult = (AnswerTravelQueryOutput | ImageBasedItemCheckOutput) & { type: 'text' | 'image' };
 
@@ -135,35 +137,22 @@ export default function Home() {
     setResult(null);
     setQuery(`Searching for item: ${file.name}`);
 
-    const reader = new FileReader();
-    reader.readAsDataURL(file);
-    reader.onload = async () => {
-      const photoDataUri = reader.result as string;
-      try {
-        const res = await imageBasedItemCheck({ photoDataUri });
-        setResult({ ...res, type: 'image' });
-      } catch (error) {
-        console.error(error);
-        toast({
-          variant: 'destructive',
-          title: 'Image Analysis Failed',
-          description: 'Could not analyze the image. Please try another one.',
-        });
-        setResult(null); // Ensure no partial results are shown on error
-      } finally {
-        setIsLoading(false);
-        setQuery('');
-      }
-    };
-    reader.onerror = () => {
+    try {
+      const photoDataUri = await imageCompressionService.compress(file);
+      const res = await imageBasedItemCheck({ photoDataUri });
+      setResult({ ...res, type: 'image' });
+    } catch (error) {
+      console.error(error);
       toast({
         variant: 'destructive',
-        title: 'File Read Error',
-        description: 'Could not read the selected file.',
+        title: 'Image Analysis Failed',
+        description: 'Could not analyze the image. Please try another one.',
       });
+      setResult(null);
+    } finally {
       setIsLoading(false);
       setQuery('');
-    };
+    }
   };
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
