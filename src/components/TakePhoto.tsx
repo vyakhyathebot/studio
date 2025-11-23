@@ -1,11 +1,11 @@
 
 'use client';
 
-import React, { useRef, useState, useEffect } from 'react';
+import React, { useRef, useState, useEffect, useCallback } from 'react';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
-import { Camera, ArrowLeft, Loader2 } from 'lucide-react';
+import { Camera, ArrowLeft, Loader2, RotateCw } from 'lucide-react';
 import { Card, CardContent, CardFooter } from '@/components/ui/card';
 
 
@@ -19,16 +19,66 @@ const TakePhoto: React.FC<TakePhotoProps> = ({ onPhotoTaken, onBack }) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [hasCameraPermission, setHasCameraPermission] = useState<boolean | null>(null);
   const [isCapturing, setIsCapturing] = useState(false);
+  const [stream, setStream] = useState<MediaStream | null>(null);
+  const [facingMode, setFacingMode] = useState<'user' | 'environment'>('environment');
+  const [devices, setDevices] = useState<MediaDeviceInfo[]>([]);
   const { toast } = useToast();
+
+  const cleanupStream = useCallback(() => {
+    if (stream) {
+      stream.getTracks().forEach(track => track.stop());
+    }
+  }, [stream]);
+
+  useEffect(() => {
+    const getDevices = async () => {
+      try {
+        const availableDevices = await navigator.mediaDevices.enumerateDevices();
+        const videoDevices = availableDevices.filter(device => device.kind === 'videoinput');
+        setDevices(videoDevices);
+      } catch (error) {
+        console.error('Error enumerating devices:', error);
+      }
+    };
+    getDevices();
+  }, []);
 
   useEffect(() => {
     const getCameraPermission = async () => {
+      cleanupStream(); // Clean up old stream before getting a new one
+
+      const constraints: MediaStreamConstraints = {
+        video: {
+          facingMode: facingMode
+        }
+      };
+
       try {
-        const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+        // Try with exact environment first for mobile
+        if (facingMode === 'environment') {
+          try {
+            const stream = await navigator.mediaDevices.getUserMedia({
+              video: { facingMode: { exact: 'environment' } }
+            });
+            setStream(stream);
+            setHasCameraPermission(true);
+            if (videoRef.current) {
+              videoRef.current.srcObject = stream;
+            }
+            return;
+          } catch (e) {
+            // Fallback to default constraints if exact environment fails
+            console.log('Back camera not found, falling back.');
+          }
+        }
+        
+        const stream = await navigator.mediaDevices.getUserMedia(constraints);
+        setStream(stream);
         setHasCameraPermission(true);
         if (videoRef.current) {
           videoRef.current.srcObject = stream;
         }
+
       } catch (error) {
         console.error('Error accessing camera:', error);
         setHasCameraPermission(false);
@@ -43,12 +93,9 @@ const TakePhoto: React.FC<TakePhotoProps> = ({ onPhotoTaken, onBack }) => {
     getCameraPermission();
 
     return () => {
-      if (videoRef.current && videoRef.current.srcObject) {
-        const stream = videoRef.current.srcObject as MediaStream;
-        stream.getTracks().forEach(track => track.stop());
-      }
+      cleanupStream();
     };
-  }, [toast]);
+  }, [toast, facingMode, cleanupStream]);
 
   const handleTakePhoto = () => {
     if (videoRef.current && canvasRef.current) {
@@ -66,13 +113,24 @@ const TakePhoto: React.FC<TakePhotoProps> = ({ onPhotoTaken, onBack }) => {
       setTimeout(() => setIsCapturing(false), 1000);
     }
   };
+
+  const handleSwitchCamera = () => {
+    setFacingMode(prev => (prev === 'user' ? 'environment' : 'user'));
+  };
   
+  const canSwitchCamera = devices.length > 1;
+
   return (
     <div className="w-full max-w-5xl mx-auto p-4 flex flex-col items-center">
-      <div className="w-full flex justify-start mb-4">
+      <div className="w-full flex justify-between items-center mb-4">
         <Button variant="ghost" onClick={onBack}>
-          <ArrowLeft className="mr-2 h-4 w-4" /> Back to Search
+          <ArrowLeft className="mr-2 h-4 w-4" /> Back
         </Button>
+        {canSwitchCamera && hasCameraPermission && (
+          <Button variant="ghost" onClick={handleSwitchCamera}>
+            <RotateCw className="mr-2 h-4 w-4" /> Switch Camera
+          </Button>
+        )}
       </div>
 
       <Card className="w-full">
@@ -120,5 +178,3 @@ const TakePhoto: React.FC<TakePhotoProps> = ({ onPhotoTaken, onBack }) => {
 };
 
 export default TakePhoto;
-
-    
