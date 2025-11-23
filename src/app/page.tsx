@@ -7,7 +7,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useToast } from '@/hooks/use-toast';
-import { Camera, Loader2, Search, X, Upload } from 'lucide-react';
+import { Camera, Loader2, Search, X, Upload, ArrowLeft } from 'lucide-react';
 import React, { Suspense, useEffect, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
@@ -23,22 +23,29 @@ const placeholders = [
   'Is my laptop allowed in checked baggage?',
 ];
 
-const LoadingSkeleton = () => (
-  <Card>
-    <CardHeader>
-      <Skeleton className="h-8 w-3/4" />
-    </CardHeader>
-    <CardContent className="space-y-4">
-      <Skeleton className="h-4 w-full" />
-      <Skeleton className="h-4 w-full" />
-      <Skeleton className="h-4 w-5/6" />
-    </CardContent>
-  </Card>
+const LoadingScreen = () => (
+  <div className="flex flex-col items-center justify-center min-h-screen w-full">
+    <Loader2 className="h-12 w-12 animate-spin text-gray-500" />
+    <p className="mt-4 text-lg text-gray-600">Checking regulations...</p>
+  </div>
 );
 
 const ResultDisplay = dynamic(() => import('@/components/ResultDisplay'), {
   loading: () => <LoadingSkeleton />,
 });
+
+const LoadingSkeleton = () => (
+    <Card>
+      <CardHeader>
+        <Skeleton className="h-8 w-3/4" />
+      </CardHeader>
+      <CardContent className="space-y-4">
+        <Skeleton className="h-4 w-full" />
+        <Skeleton className="h-4 w-full" />
+        <Skeleton className="h-4 w-5/6" />
+      </CardContent>
+    </Card>
+  );
 
 export default function Home() {
   const [query, setQuery] = useState('');
@@ -103,6 +110,7 @@ export default function Home() {
         title: 'An error occurred',
         description: 'Failed to get an answer. Please try again.',
       });
+      setResult(null); // Ensure no partial results are shown on error
     } finally {
       setIsLoading(false);
     }
@@ -129,6 +137,7 @@ export default function Home() {
           title: 'Image Analysis Failed',
           description: 'Could not analyze the image. Please try another one.',
         });
+        setResult(null); // Ensure no partial results are shown on error
       } finally {
         setIsLoading(false);
         setQuery('');
@@ -150,8 +159,7 @@ export default function Home() {
     if (file) {
       handleImageSearch(file);
     }
-    // Reset file input to allow re-selection of the same file
-    if(e.target) {
+    if (e.target) {
       e.target.value = '';
     }
   };
@@ -159,13 +167,17 @@ export default function Home() {
   const clearSearch = () => {
     setQuery('');
   };
+  
+  const resetSearch = () => {
+    setResult(null);
+    setQuery('');
+  };
 
   const handlePhotoTaken = (imageSrc: string) => {
-    // Convert data URI to File object
     fetch(imageSrc)
       .then(res => res.blob())
       .then(blob => {
-        const file = new File([blob], "capture.jpg", { type: "image/jpeg" });
+        const file = new File([blob], 'capture.jpg', { type: 'image/jpeg' });
         handleImageSearch(file);
         setShowCameraView(false);
       });
@@ -173,6 +185,25 @@ export default function Home() {
 
   if (showCameraView) {
     return <TakePhoto onPhotoTaken={handlePhotoTaken} onBack={() => setShowCameraView(false)} />;
+  }
+
+  if (isLoading) {
+    return <LoadingScreen />;
+  }
+
+  if (result) {
+    return (
+      <main className="flex min-h-screen w-full flex-col items-center bg-white p-4 font-body">
+        <div className="w-full max-w-5xl">
+            <Button variant="ghost" onClick={resetSearch} className="mb-4">
+              <ArrowLeft className="mr-2 h-4 w-4" /> Back to Search
+            </Button>
+            <Suspense fallback={<LoadingSkeleton />}>
+              <ResultDisplay result={result} />
+            </Suspense>
+        </div>
+      </main>
+    );
   }
 
   return (
@@ -192,7 +223,6 @@ export default function Home() {
                 className="h-16 w-16 flex-shrink-0 rounded-full bg-gray-500 text-white shadow-md transition-transform hover:scale-105 hover:bg-gray-600 animate-slide-in-bounce"
                 onClick={() => setIsPopoverOpen(true)}
                 aria-label="Search with an image"
-                disabled={isLoading}
               >
                 <Camera className="h-12 w-12 animate-flip-horizontal-once" />
               </Button>
@@ -232,9 +262,8 @@ export default function Home() {
               onChange={(e) => setQuery(e.target.value)}
               placeholder={animatedPlaceholder}
               className="h-16 w-full rounded-full border border-gray-200 bg-white/80 px-6 pr-16 text-lg text-gray-900 shadow-lg backdrop-blur-sm focus-visible:ring-0 focus-visible:ring-offset-0"
-              disabled={isLoading}
             />
-            {query && !isLoading && (
+            {query && (
               <Button
                 type="button"
                 variant="ghost"
@@ -252,13 +281,9 @@ export default function Home() {
               size="icon"
               className="absolute right-2 top-1/2 h-12 w-12 -translate-y-1/2 rounded-full text-gray-500 transition-transform hover:scale-105 hover:text-gray-800"
               aria-label="Submit search"
-              disabled={isLoading || (!query.trim() && !isLoading)}
+              disabled={!query.trim()}
             >
-              {isLoading ? (
-                <Loader2 className="h-6 w-6 animate-spin" />
-              ) : (
-                <Search className="h-6 w-6" />
-              )}
+              <Search className="h-6 w-6" />
             </Button>
           </form>
         </div>
@@ -268,17 +293,7 @@ export default function Home() {
           onChange={handleFileChange}
           className="hidden"
           accept="image/*"
-          disabled={isLoading}
         />
-
-        <div className="mt-8 w-full text-left">
-          {isLoading && <LoadingSkeleton />}
-          {result && !isLoading && (
-            <Suspense fallback={<LoadingSkeleton />}>
-              <ResultDisplay result={result} />
-            </Suspense>
-          )}
-        </div>
       </div>
     </main>
   );
