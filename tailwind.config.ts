@@ -127,11 +127,7 @@ export default {
             transform: 'translateX(100vw)',
             opacity: 0,
           },
-          '20%': {
-            transform: 'translateX(0)',
-            opacity: 1,
-          },
-          '80%': {
+          '20%, 80%': {
             transform: 'translateX(0)',
             opacity: 1,
           },
