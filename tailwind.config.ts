@@ -93,9 +93,12 @@ export default {
             transform: 'translateX(-200px)',
             opacity: '0',
           },
-          '80%': {
+          '70%': {
             transform: 'translateX(10px)',
             opacity: '1',
+          },
+          '85%': {
+            transform: 'translateX(-5px)',
           },
           '100%': {
             transform: 'translateX(0)',
@@ -105,7 +108,7 @@ export default {
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',
-        'slide-in-bounce': 'slide-in-bounce 0.7s ease-out forwards',
+        'slide-in-bounce': 'slide-in-bounce 1s ease-out forwards',
       },
     },
   },
