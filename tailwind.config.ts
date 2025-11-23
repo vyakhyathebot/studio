@@ -118,7 +118,7 @@ export default {
         'accordion-up': 'accordion-up 0.2s ease-out',
         'slide-in-bounce': 'slide-in-bounce 1s ease-out forwards',
         'flip-horizontal-once':
-          'flip-horizontal-once 1.5s ease-out 0.5s 1 forwards',
+          'flip-horizontal-once 1.5s ease-out 1.5s 1 forwards',
       },
     },
   },
