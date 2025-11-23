@@ -176,7 +176,7 @@ export default function Home() {
   }
 
   return (
-    <main className="flex min-h-screen w-full flex-col items-center justify-center bg-gray-50 p-4 font-body">
+    <main className="flex min-h-screen w-full flex-col items-center justify-center bg-white p-4 font-body">
       <div className="flex w-full max-w-5xl flex-col items-center text-center">
         <h1 className="font-headline text-4xl font-bold tracking-tight text-gray-900 sm:text-5xl md:text-6xl">
           Airport
