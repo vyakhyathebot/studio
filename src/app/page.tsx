@@ -7,9 +7,11 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useToast } from '@/hooks/use-toast';
-import { Camera, Loader2, Search, X } from 'lucide-react';
+import { Camera, Loader2, Search, X, Upload } from 'lucide-react';
 import React, { Suspense, useEffect, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import TakePhoto from '@/components/TakePhoto';
 
 type SearchResult = (AnswerTravelQueryOutput | ImageBasedItemCheckOutput) & { type: 'text' | 'image' };
 
@@ -45,6 +47,8 @@ export default function Home() {
   const [result, setResult] = useState<SearchResult | null>(null);
   const { toast } = useToast();
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const [isPopoverOpen, setIsPopoverOpen] = useState(false);
+  const [showCameraView, setShowCameraView] = useState(false);
 
   useEffect(() => {
     let currentPlaceholderIndex = 0;
@@ -156,6 +160,21 @@ export default function Home() {
     setQuery('');
   };
 
+  const handlePhotoTaken = (imageSrc: string) => {
+    // Convert data URI to File object
+    fetch(imageSrc)
+      .then(res => res.blob())
+      .then(blob => {
+        const file = new File([blob], "capture.jpg", { type: "image/jpeg" });
+        handleImageSearch(file);
+        setShowCameraView(false);
+      });
+  };
+
+  if (showCameraView) {
+    return <TakePhoto onPhotoTaken={handlePhotoTaken} onBack={() => setShowCameraView(false)} />;
+  }
+
   return (
     <main className="flex min-h-screen w-full flex-col items-center justify-center bg-gray-50 p-4 font-body">
       <div className="flex w-full max-w-5xl flex-col items-center text-center">
@@ -165,16 +184,47 @@ export default function Home() {
         <p className="mt-2 text-lg text-gray-600">Doubt to Destination.</p>
 
         <div className="mt-8 flex w-full max-w-xl items-center gap-2">
-          <Button
-            type="button"
-            variant="default"
-            className="h-16 w-16 flex-shrink-0 rounded-full bg-gray-500 text-white shadow-md transition-transform hover:scale-105 hover:bg-gray-600 animate-slide-in-bounce"
-            onClick={() => fileInputRef.current?.click()}
-            aria-label="Search with an image"
-            disabled={isLoading}
-          >
-            <Camera className="h-12 w-12 animate-flip-horizontal-once" />
-          </Button>
+          <Popover open={isPopoverOpen} onOpenChange={setIsPopoverOpen}>
+            <PopoverTrigger asChild>
+              <Button
+                type="button"
+                variant="default"
+                className="h-16 w-16 flex-shrink-0 rounded-full bg-gray-500 text-white shadow-md transition-transform hover:scale-105 hover:bg-gray-600 animate-slide-in-bounce"
+                onClick={() => setIsPopoverOpen(true)}
+                aria-label="Search with an image"
+                disabled={isLoading}
+              >
+                <Camera className="h-12 w-12 animate-flip-horizontal-once" />
+              </Button>
+            </PopoverTrigger>
+            <PopoverContent side="left" align="center" className="w-auto">
+              <div className="flex flex-col gap-2">
+                <Button
+                  variant="outline"
+                  className="justify-start"
+                  onClick={() => {
+                    fileInputRef.current?.click();
+                    setIsPopoverOpen(false);
+                  }}
+                >
+                  <Upload className="mr-2 h-4 w-4" />
+                  Upload
+                </Button>
+                <Button
+                  variant="outline"
+                  className="justify-start"
+                  onClick={() => {
+                    setShowCameraView(true);
+                    setIsPopoverOpen(false);
+                  }}
+                >
+                  <Camera className="mr-2 h-4 w-4" />
+                  Camera
+                </Button>
+              </div>
+            </PopoverContent>
+          </Popover>
+
           <form onSubmit={handleTextSearch} className="relative w-full">
             <Input
               type="text"
