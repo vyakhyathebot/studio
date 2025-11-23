@@ -6,6 +6,8 @@ import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Camera, ArrowLeft, Loader2 } from 'lucide-react';
+import { Card, CardContent, CardFooter } from '@/components/ui/card';
+
 
 interface TakePhotoProps {
   onPhotoTaken: (imageSrc: string) => void;
@@ -117,18 +119,6 @@ const TakePhoto: React.FC<TakePhotoProps> = ({ onPhotoTaken, onBack }) => {
   );
 };
 
-// Add Card, CardContent and CardFooter to the component to make it look better
-const Card: React.FC<React.HTMLAttributes<HTMLDivElement>> = ({ className, ...props }) => (
-  <div className={`bg-card text-card-foreground shadow-sm rounded-lg border ${className}`} {...props} />
-);
-
-const CardContent: React.FC<React.HTMLAttributes<HTMLDivElement>> = ({ className, ...props }) => (
-  <div className={`p-6 ${className}`} {...props} />
-);
-
-const CardFooter: React.FC<React.HTMLAttributes<HTMLDivElement>> = ({ className, ...props }) => (
-  <div className={`flex items-center p-6 pt-0 ${className}`} {...props} />
-);
-
-
 export default TakePhoto;
+
+    

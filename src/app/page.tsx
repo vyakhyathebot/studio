@@ -133,6 +133,7 @@ export default function Home() {
     if (!file || isLoading) return;
 
     setIsLoading(true);
+    setShowCameraOptions(false);
     setResult(null);
     setQuery(`Searching for item: ${file.name}`);
 
@@ -178,8 +179,8 @@ export default function Home() {
       .then(res => res.blob())
       .then(blob => {
         const file = new File([blob], 'capture.jpg', { type: 'image/jpeg' });
-        handleImageSearch(file);
         setShowCameraView(false);
+        handleImageSearch(file);
       });
   };
 
@@ -219,7 +220,6 @@ export default function Home() {
               className="h-24 text-xl"
               onClick={() => {
                 fileInputRef.current?.click();
-                setShowCameraOptions(false);
               }}
             >
               <Upload className="mr-4 h-6 w-6" />
@@ -312,3 +312,5 @@ export default function Home() {
     </main>
   );
 }
+
+    
