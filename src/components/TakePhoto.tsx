@@ -6,8 +6,6 @@ import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Camera, ArrowLeft, Loader2, RotateCw } from 'lucide-react';
-import { Card, CardContent, CardFooter } from '@/components/ui/card';
-
 
 interface TakePhotoProps {
   onPhotoTaken: (imageSrc: string) => void;
@@ -45,7 +43,7 @@ const TakePhoto: React.FC<TakePhotoProps> = ({ onPhotoTaken, onBack }) => {
 
   useEffect(() => {
     const getCameraPermission = async () => {
-      cleanupStream(); // Clean up old stream before getting a new one
+      cleanupStream();
 
       const constraints: MediaStreamConstraints = {
         video: {
@@ -54,29 +52,24 @@ const TakePhoto: React.FC<TakePhotoProps> = ({ onPhotoTaken, onBack }) => {
       };
 
       try {
-        // Try with exact environment first for mobile
+        let newStream: MediaStream;
         if (facingMode === 'environment') {
           try {
-            const stream = await navigator.mediaDevices.getUserMedia({
+            newStream = await navigator.mediaDevices.getUserMedia({
               video: { facingMode: { exact: 'environment' } }
             });
-            setStream(stream);
-            setHasCameraPermission(true);
-            if (videoRef.current) {
-              videoRef.current.srcObject = stream;
-            }
-            return;
           } catch (e) {
-            // Fallback to default constraints if exact environment fails
-            console.log('Back camera not found, falling back.');
+            console.log('Back camera not found, falling back to default.');
+            newStream = await navigator.mediaDevices.getUserMedia({ video: true });
           }
+        } else {
+          newStream = await navigator.mediaDevices.getUserMedia(constraints);
         }
         
-        const stream = await navigator.mediaDevices.getUserMedia(constraints);
-        setStream(stream);
+        setStream(newStream);
         setHasCameraPermission(true);
         if (videoRef.current) {
-          videoRef.current.srcObject = stream;
+          videoRef.current.srcObject = newStream;
         }
 
       } catch (error) {
@@ -121,58 +114,60 @@ const TakePhoto: React.FC<TakePhotoProps> = ({ onPhotoTaken, onBack }) => {
   const canSwitchCamera = devices.length > 1;
 
   return (
-    <div className="w-full max-w-5xl mx-auto p-4 flex flex-col items-center">
-      <div className="w-full flex justify-between items-center mb-4">
-        <Button variant="ghost" onClick={onBack}>
-          <ArrowLeft className="mr-2 h-4 w-4" /> Back
-        </Button>
-        {canSwitchCamera && hasCameraPermission && (
-          <Button variant="ghost" onClick={handleSwitchCamera}>
-            <RotateCw className="mr-2 h-4 w-4" /> Switch Camera
+    <div className="fixed inset-0 bg-black flex flex-col items-center justify-center z-50">
+      <div className="relative w-full h-full">
+        <video ref={videoRef} className="w-full h-full object-cover" autoPlay muted playsInline />
+        <canvas ref={canvasRef} className="hidden"></canvas>
+        
+        <div className="absolute top-4 left-4">
+          <Button variant="ghost" onClick={onBack} className="text-white hover:bg-white/20 hover:text-white">
+            <ArrowLeft className="h-6 w-6" />
           </Button>
-        )}
-      </div>
+        </div>
 
-      <Card className="w-full">
-        <CardContent className="p-6">
-          <div className="relative w-full aspect-video bg-black rounded-md overflow-hidden flex items-center justify-center">
-            {hasCameraPermission === null && (
-              <div className="text-white flex items-center">
-                <Loader2 className="mr-2 h-5 w-5 animate-spin" />
-                Requesting camera access...
-              </div>
-            )}
-            
-            <video ref={videoRef} className="w-full h-full object-cover" autoPlay muted playsInline />
-            
-            {hasCameraPermission === false && (
-              <div className="absolute inset-0 flex items-center justify-center bg-black/50">
-                  <Alert variant="destructive" className="w-auto">
-                    <AlertTitle>Camera Access Denied</AlertTitle>
-                    <AlertDescription>
-                      Please allow camera access to use this feature.
-                    </AlertDescription>
-                  </Alert>
-              </div>
-            )}
+        {hasCameraPermission === null && (
+          <div className="absolute inset-0 flex items-center justify-center text-white">
+            <Loader2 className="mr-2 h-5 w-5 animate-spin" />
+            Requesting camera access...
           </div>
-          <canvas ref={canvasRef} className="hidden"></canvas>
-        </CardContent>
-        <CardFooter className="flex justify-center">
-          <Button
-            size="lg"
-            onClick={handleTakePhoto}
-            disabled={!hasCameraPermission || isCapturing}
-            className="rounded-full h-20 w-20"
-          >
-            {isCapturing ? (
-              <Loader2 className="h-8 w-8 animate-spin" />
-            ) : (
-              <Camera className="h-8 w-8" />
-            )}
-          </Button>
-        </CardFooter>
-      </Card>
+        )}
+
+        {hasCameraPermission === false && (
+          <div className="absolute inset-0 flex items-center justify-center bg-black/70 p-4">
+              <Alert variant="destructive" className="w-auto">
+                <AlertTitle>Camera Access Denied</AlertTitle>
+                <AlertDescription>
+                  Please allow camera access to use this feature.
+                </AlertDescription>
+              </Alert>
+          </div>
+        )}
+
+        <div className="absolute bottom-0 left-0 right-0 p-4 bg-black/30 flex justify-center items-center">
+            <div className="flex-1"></div>
+            <div className="flex-1 flex justify-center">
+                <Button
+                    size="lg"
+                    onClick={handleTakePhoto}
+                    disabled={!hasCameraPermission || isCapturing}
+                    className="rounded-full h-20 w-20 border-4 border-white bg-transparent hover:bg-white/20"
+                >
+                    {isCapturing ? (
+                    <Loader2 className="h-8 w-8 animate-spin text-white" />
+                    ) : (
+                    <div className="h-16 w-16 rounded-full bg-white"></div>
+                    )}
+                </Button>
+            </div>
+            <div className="flex-1 flex justify-end">
+                {canSwitchCamera && hasCameraPermission && (
+                <Button variant="ghost" onClick={handleSwitchCamera} className="text-white h-12 w-12 rounded-full hover:bg-white/20 hover:text-white">
+                    <RotateCw className="h-6 w-6" />
+                </Button>
+                )}
+            </div>
+        </div>
+      </div>
     </div>
   );
 };

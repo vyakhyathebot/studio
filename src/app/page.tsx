@@ -28,16 +28,23 @@ const iconComponents = [Ticket, Briefcase, Backpack, Luggage, User, Shield, Cloc
 
 const LoadingScreen = () => (
     <div className="flex min-h-screen w-full flex-col items-center justify-center bg-white p-4 overflow-hidden">
-      <div className="flex w-full max-w-4xl justify-start">
-        {iconComponents.map((Icon, index) => (
-          <div
-            key={index}
-            className="animate-slide-and-exit px-2"
-            style={{ animationDelay: `${index * 0.5}s` }}
-          >
-            <Icon className="h-8 w-8 text-gray-500" />
+      <div className="relative w-full max-w-full overflow-hidden">
+        <div className="flex animate-slide" style={{ animationDuration: '20s' }}>
+          <div className="flex w-max items-center justify-around">
+              {iconComponents.map((Icon, index) => (
+                  <div key={`first-${index}`} className="px-4">
+                      <Icon className="h-8 w-8 text-gray-500" />
+                  </div>
+              ))}
           </div>
-        ))}
+          <div className="flex w-max items-center justify-around">
+              {iconComponents.map((Icon, index) => (
+                  <div key={`second-${index}`} className="px-4">
+                      <Icon className="h-8 w-8 text-gray-500" />
+                  </div>
+              ))}
+          </div>
+        </div>
       </div>
       <p className="mt-8 text-lg text-gray-600 animate-pulse">Checking regulations...</p>
     </div>
@@ -158,6 +165,7 @@ export default function Home() {
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file) {
+      setShowCameraOptions(false);
       handleImageSearch(file);
     }
     if (e.target) {
