@@ -28,12 +28,12 @@ const iconComponents = [Ticket, Briefcase, Backpack, Luggage, User, Shield, Cloc
 
 const LoadingScreen = () => (
     <div className="flex min-h-screen w-full flex-col items-center justify-center bg-white p-4 overflow-hidden">
-      <div className="flex items-center space-x-4">
+      <div className="relative h-12 w-full max-w-lg">
         {iconComponents.map((Icon, index) => (
           <div
             key={index}
-            className="animate-[slide-in-right_1s_ease-out_forwards]"
-            style={{ animationDelay: `${index * 100}ms`, opacity: 0 }}
+            className="absolute animate-slide-and-exit"
+            style={{ animationDelay: `${index * 0.5}s` }}
           >
             <Icon className="h-8 w-8 text-gray-500" />
           </div>
@@ -312,5 +312,3 @@ export default function Home() {
     </main>
   );
 }
-
-    

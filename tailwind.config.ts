@@ -122,6 +122,24 @@ export default {
             opacity: '1',
           },
         },
+        'slide-and-exit': {
+          '0%': {
+            transform: 'translateX(100vw)',
+            opacity: 0,
+          },
+          '20%': {
+            transform: 'translateX(0)',
+            opacity: 1,
+          },
+          '80%': {
+            transform: 'translateX(0)',
+            opacity: 1,
+          },
+          '100%': {
+            transform: 'translateX(-100vw)',
+            opacity: 0,
+          },
+        },
       },
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
@@ -130,6 +148,7 @@ export default {
         'flip-horizontal-once':
           'flip-horizontal-once 1.5s ease-out 1.5s 1 forwards',
         'slide-in-right': 'slide-in-right 0.7s ease-out forwards',
+        'slide-and-exit': 'slide-and-exit 10s ease-in-out infinite',
       },
     },
   },
