@@ -173,7 +173,7 @@ export default function Home() {
             aria-label="Search with an image"
             disabled={isLoading}
           >
-            <Camera className="h-12 w-12" />
+            <Camera className="h-12 w-12 animate-flip-horizontal-once" />
           </Button>
           <form onSubmit={handleTextSearch} className="relative w-full">
             <Input

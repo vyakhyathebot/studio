@@ -94,14 +94,22 @@ export default {
             opacity: '0',
           },
           '60%': {
-            transform: 'translateX(20px)',
+            transform: 'translateX(30px)',
             opacity: '1',
           },
           '80%': {
-            transform: 'translateX(-10px)',
+            transform: 'translateX(-15px)',
           },
           '100%': {
             transform: 'translateX(0)',
+          },
+        },
+        'flip-horizontal-once': {
+          '0%': {
+            transform: 'rotateY(0)',
+          },
+          '100%': {
+            transform: 'rotateY(360deg)',
           },
         },
       },
@@ -109,6 +117,7 @@ export default {
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',
         'slide-in-bounce': 'slide-in-bounce 1s ease-out forwards',
+        'flip-horizontal-once': 'flip-horizontal-once 1s ease-out 1s 1 forwards',
       },
     },
   },
