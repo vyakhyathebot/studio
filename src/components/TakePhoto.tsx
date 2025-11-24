@@ -25,70 +25,63 @@ const TakePhoto: React.FC<TakePhotoProps> = ({ onPhotoTaken, onBack }) => {
   const cleanupStream = useCallback(() => {
     if (stream) {
       stream.getTracks().forEach(track => track.stop());
+      setStream(null);
     }
   }, [stream]);
 
   useEffect(() => {
-    const getDevices = async () => {
-      try {
-        const availableDevices = await navigator.mediaDevices.enumerateDevices();
+    navigator.mediaDevices.enumerateDevices()
+      .then(availableDevices => {
         const videoDevices = availableDevices.filter(device => device.kind === 'videoinput');
         setDevices(videoDevices);
-      } catch (error) {
-        console.error('Error enumerating devices:', error);
-      }
-    };
-    getDevices();
+      })
+      .catch(err => console.error("Error enumerating devices: ", err));
   }, []);
 
   useEffect(() => {
+    let isMounted = true;
+
     const getCameraPermission = async () => {
-      cleanupStream();
-
-      const constraints: MediaStreamConstraints = {
-        video: {
-          facingMode: facingMode
-        }
-      };
-
+      // Clean up any existing stream before starting a new one.
+      if (stream) {
+        stream.getTracks().forEach(track => track.stop());
+      }
+      
       try {
-        let newStream: MediaStream;
-        if (facingMode === 'environment') {
-          try {
-            newStream = await navigator.mediaDevices.getUserMedia({
-              video: { facingMode: { exact: 'environment' } }
-            });
-          } catch (e) {
-            console.log('Back camera not found, falling back to default.');
-            newStream = await navigator.mediaDevices.getUserMedia({ video: true });
+        const newStream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode }
+        });
+        if (isMounted) {
+          setStream(newStream);
+          setHasCameraPermission(true);
+          if (videoRef.current) {
+            videoRef.current.srcObject = newStream;
           }
-        } else {
-          newStream = await navigator.mediaDevices.getUserMedia(constraints);
         }
-        
-        setStream(newStream);
-        setHasCameraPermission(true);
-        if (videoRef.current) {
-          videoRef.current.srcObject = newStream;
-        }
-
       } catch (error) {
         console.error('Error accessing camera:', error);
-        setHasCameraPermission(false);
-        toast({
-          variant: 'destructive',
-          title: 'Camera Access Denied',
-          description: 'Please enable camera permissions in your browser settings.',
-        });
+        if (isMounted) {
+          setHasCameraPermission(false);
+          toast({
+            variant: 'destructive',
+            title: 'Camera Access Denied',
+            description: 'Please enable camera permissions in your browser settings.',
+          });
+        }
       }
     };
 
     getCameraPermission();
 
     return () => {
-      cleanupStream();
+      isMounted = false;
+      // Use the cleanup function on unmount.
+      if (stream) {
+        stream.getTracks().forEach(track => track.stop());
+      }
     };
-  }, [toast, facingMode, cleanupStream]);
+     // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [facingMode, toast]);
 
   const handleTakePhoto = () => {
     if (videoRef.current && canvasRef.current) {
@@ -113,6 +106,11 @@ const TakePhoto: React.FC<TakePhotoProps> = ({ onPhotoTaken, onBack }) => {
   
   const canSwitchCamera = devices.length > 1;
 
+  const handleBack = () => {
+    cleanupStream();
+    onBack();
+  }
+
   return (
     <div className="fixed inset-0 bg-black flex flex-col items-center justify-center z-50">
       <div className="relative w-full h-full">
@@ -120,7 +118,7 @@ const TakePhoto: React.FC<TakePhotoProps> = ({ onPhotoTaken, onBack }) => {
         <canvas ref={canvasRef} className="hidden"></canvas>
         
         <div className="absolute top-4 left-4">
-          <Button variant="ghost" onClick={onBack} className="text-white hover:bg-white/20 hover:text-white">
+          <Button variant="ghost" onClick={handleBack} className="text-white hover:bg-white/20 hover:text-white">
             <ArrowLeft className="h-6 w-6" />
           </Button>
         </div>
