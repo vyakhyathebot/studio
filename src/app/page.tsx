@@ -246,9 +246,17 @@ aria-label="Search with an image"
               <Input
                 type="text"
                 value={query}
-                onFocus={() => setShowPlaceholder(false)}
+                onFocus={() => {
+                  setShowPlaceholder(false);
+                  if (!query.startsWith('Can I take my ')) {
+                    setQuery('Can I take my ');
+                  }
+                }}
                 onBlur={() => {
-                  if (!query) setShowPlaceholder(true);
+                  if (!query || query === 'Can I take my ') {
+                    setShowPlaceholder(true);
+                    setQuery('');
+                  }
                 }}
                 onChange={(e) => {
                   setQuery(e.target.value)
