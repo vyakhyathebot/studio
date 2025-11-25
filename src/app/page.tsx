@@ -238,7 +238,7 @@ export default function Home() {
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="What are you carrying?"
+                placeholder="Can I take my"
                 className="h-full w-full rounded-full border border-gray-200 bg-white/80 pl-6 pr-16 text-lg text-gray-900 shadow-lg backdrop-blur-sm focus-visible:ring-0 focus-visible:ring-offset-0"
               />
             </div>
