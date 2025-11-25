@@ -238,8 +238,8 @@ aria-label="Search with an image"
               {showPlaceholder && (
                 <div className="pointer-events-none absolute left-6 flex items-baseline">
                   <span className="text-lg text-gray-500">Can I take my&nbsp;</span>
-                  <span className="animate-typing-container text-lg text-gray-900 font-medium">
-                    <span className="animate-typing-text [animation-duration:9s] after:animate-caret"></span>
+                  <span className="animate-typing-container relative text-lg text-gray-900 font-medium">
+                    <span className="animate-typing-text [animation-duration:9s] after:animate-caret before:animate-typing-content before:[animation-duration:9s]"></span>
                   </span>
                 </div>
               )}
