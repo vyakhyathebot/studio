@@ -17,11 +17,10 @@ import { imageCompressionService } from '@/lib/image-compression';
 type SearchResult = (AnswerTravelQueryOutput | ImageBasedItemCheckOutput) & { type: 'text' | 'image' };
 
 const placeholders = [
-  'Can I bring a power bank?',
-  'Are liquids allowed in carry-on?',
-  'How early should I arrive at the airport?',
-  'Can I take knitting needles on a plane?',
-  'Is my laptop allowed in checked baggage?',
+  'a power bank?',
+  'liquids in carry-on?',
+  'knitting needles on a plane?',
+  'my laptop in checked baggage?',
 ];
 
 const iconComponents = [Ticket, Briefcase, Backpack, Luggage, User, Shield, Clock, UserCheck, PlaneTakeoff, Plane, PlaneLanding, BaggageClaim, Building2, Globe, MapPin];
@@ -121,7 +120,7 @@ export default function Home() {
     setResult(null);
 
     try {
-      const res = await answerTravelQuery({ query });
+      const res = await answerTravelQuery({ query: `Can I take my ${query}` });
       setResult({ ...res, type: 'text' });
     } catch (error) {
       console.error(error);
@@ -278,19 +277,22 @@ export default function Home() {
           
 
           <form onSubmit={handleTextSearch} className="relative w-full">
-            <Input
-              type="text"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder={animatedPlaceholder}
-              className="h-16 w-full rounded-full border border-gray-200 bg-white/80 px-6 pr-16 text-lg text-gray-900 shadow-lg backdrop-blur-sm focus-visible:ring-0 focus-visible:ring-offset-0"
-            />
+            <div className="relative flex items-center h-16 w-full">
+              <span className="absolute left-6 text-lg text-gray-500">Can I take my</span>
+              <Input
+                type="text"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder={animatedPlaceholder}
+                className="h-full w-full rounded-full border border-gray-200 bg-white/80 pl-[150px] pr-16 text-lg text-gray-900 shadow-lg backdrop-blur-sm focus-visible:ring-0 focus-visible:ring-offset-0"
+              />
+            </div>
             {query && (
               <Button
                 type="button"
                 variant="ghost"
                 size="icon"
-                className="absolute right-14 top-1/2 h-10 w-10 -translate-y-1/2 rounded-full text-gray-500 hover:text-gray-900"
+                className="absolute right-14 top-1/2 h-10 w-10 -translate-y-1/2 rounded-full text-gray-500 hover:text-gray-900 z-10"
                 onClick={clearSearch}
                 aria-label="Clear search"
               >
@@ -301,7 +303,7 @@ export default function Home() {
               type="submit"
               variant="ghost"
               size="icon"
-              className="absolute right-2 top-1/2 h-12 w-12 -translate-y-1/2 rounded-full text-gray-500 transition-transform hover:scale-105 hover:text-gray-800"
+              className="absolute right-2 top-1/2 h-12 w-12 -translate-y-1/2 rounded-full text-gray-500 transition-transform hover:scale-105 hover:text-gray-800 z-10"
               aria-label="Submit search"
               disabled={!query.trim()}
             >
