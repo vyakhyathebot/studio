@@ -16,13 +16,6 @@ import { imageCompressionService } from '@/lib/image-compression';
 
 type SearchResult = (AnswerTravelQueryOutput | ImageBasedItemCheckOutput) & { type: 'text' | 'image' };
 
-const placeholders = [
-  'a power bank?',
-  'liquids in carry-on?',
-  'knitting needles on a plane?',
-  'my laptop in checked baggage?',
-];
-
 const iconComponents = [Ticket, Briefcase, Backpack, Luggage, User, Shield, Clock, UserCheck, PlaneTakeoff, Plane, PlaneLanding, BaggageClaim, Building2, Globe, MapPin];
 
 const LoadingScreen = () => (
@@ -68,49 +61,12 @@ const LoadingSkeleton = () => (
 
 export default function Home() {
   const [query, setQuery] = useState('');
-  const [animatedPlaceholder, setAnimatedPlaceholder] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [result, setResult] = useState<SearchResult | null>(null);
   const { toast } = useToast();
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [showCameraView, setShowCameraView] = useState(false);
   const [showCameraOptions, setShowCameraOptions] = useState(false);
-
-  useEffect(() => {
-    let currentPlaceholderIndex = 0;
-    let currentText = '';
-    let isDeleting = false;
-    let typingSpeed = 100;
-    let deletingSpeed = 50;
-    let delay = 2000;
-
-    const type = () => {
-      const fullText = placeholders[currentPlaceholderIndex];
-      if (isDeleting) {
-        currentText = fullText.substring(0, currentText.length - 1);
-      } else {
-        currentText = fullText.substring(0, currentText.length + 1);
-      }
-
-      setAnimatedPlaceholder(currentText);
-
-      let timeoutDuration = isDeleting ? deletingSpeed : typingSpeed;
-
-      if (!isDeleting && currentText === fullText) {
-        isDeleting = true;
-        timeoutDuration = delay;
-      } else if (isDeleting && currentText === '') {
-        isDeleting = false;
-        currentPlaceholderIndex = (currentPlaceholderIndex + 1) % placeholders.length;
-      }
-
-      timeoutId = setTimeout(type, timeoutDuration);
-    };
-
-    let timeoutId = setTimeout(type, typingSpeed);
-
-    return () => clearTimeout(timeoutId);
-  }, []);
 
   const handleTextSearch = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -278,13 +234,13 @@ export default function Home() {
 
           <form onSubmit={handleTextSearch} className="relative w-full">
             <div className="relative flex items-center h-16 w-full">
-              <span className="absolute left-6 text-lg text-gray-500">Can I take my</span>
+              <span className="absolute left-6 text-lg text-gray-500 pointer-events-none">Can I take my </span>
               <Input
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder={animatedPlaceholder}
-                className="h-full w-full rounded-full border border-gray-200 bg-white/80 pl-[150px] pr-16 text-lg text-gray-900 shadow-lg backdrop-blur-sm focus-visible:ring-0 focus-visible:ring-offset-0"
+                placeholder=""
+                className="h-full w-full rounded-full border border-gray-200 bg-white/80 pl-36 pr-16 text-lg text-gray-900 shadow-lg backdrop-blur-sm focus-visible:ring-0 focus-visible:ring-offset-0"
               />
             </div>
             {query && (
