@@ -136,6 +136,7 @@ export default function Home() {
   const resetSearch = () => {
     setResult(null);
     setQuery('');
+    setShowPlaceholder(true);
   };
 
   const handlePhotoTaken = (imageSrc: string) => {
