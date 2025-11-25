@@ -132,16 +132,28 @@ export default {
           },
         },
         'typing-text': {
-          '0%, 33.33%, 66.66%, 100%': { width: '0' },
-          '11.11%, 22.22%': { width: '6ch' },
-          '44.44%, 55.55%': { width: '6ch' },
-          '77.77%, 88.88%': { width: '8ch' },
+          "0%, 100%": { width: "0" },
+          // laptop?
+          "4%, 16%": { width: "7ch" },
+          "20%": { width: "0" },
+          // pickel?
+          "24%, 36%": { width: "7ch" },
+          "40%": { width: "0" },
+          // Tweezers?
+          "44%, 56%": { width: "9ch" },
+          "60%": { width: "0" },
+          // smart watch
+          "64%, 76%": { width: "11ch" },
+          "80%": { width: "0" },
+          // power bank?
+          "84%, 96%": { width: "11ch" },
         },
         'typing-content': {
-          '0%, 33.33%': { content: '""' },
-          '33.34%, 66.66%': { content: "'pickel'" },
-          '11.11%, 22.22%': { content: "'laptop'" },
-          '77.77%, 100%': { content: "'Tweezers'" },
+          "0%, 20%": { content: "'laptop?'" },
+          "20.01%, 40%": { content: "'pickel?'" },
+          "40.01%, 60%": { content: "'Tweezers?'" },
+          "60.01%, 80%": { content: "'smart watch'" },
+          "80.01%, 100%": { content: "'power bank?'" },
         },
         caret: {
           '0%, 100%': { 'border-color': 'transparent' },
@@ -156,8 +168,8 @@ export default {
           'flip-horizontal-once 1.5s ease-out 1.5s 1 forwards',
         'slide-in-right': 'slide-in-right 0.7s ease-out forwards',
         'slide': 'slide 20s linear infinite',
-        'typing-text': 'typing-text steps(10, end) infinite',
-        'typing-content': 'typing-content steps(1, end) infinite',
+        'typing-text': 'typing-text steps(11, end) 15s infinite',
+        'typing-content': 'typing-content steps(1, end) 15s infinite',
         'caret': 'caret 1s step-end infinite',
       },
     },
