@@ -67,6 +67,7 @@ export default function Home() {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [showCameraView, setShowCameraView] = useState(false);
   const [showCameraOptions, setShowCameraOptions] = useState(false);
+  const [showPlaceholder, setShowPlaceholder] = useState(true);
 
   const handleTextSearch = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -226,20 +227,36 @@ export default function Home() {
             variant="outline"
             className="h-16 w-16 flex-shrink-0 rounded-full bg-white border-gray-300 shadow-md transition-transform hover:scale-105 hover:bg-gray-50 animate-slide-in-bounce"
             onClick={() => setShowCameraOptions(true)}
-            aria-label="Search with an image"
+aria-label="Search with an image"
           >
             <Camera className="h-8 w-8 animate-flip-horizontal-once text-gray-900" />
           </Button>
           
 
           <form onSubmit={handleTextSearch} className="relative w-full">
-            <div className="relative flex items-center h-16 w-full">
+          <div className="relative flex items-center h-16 w-full">
+              {showPlaceholder && (
+                <div className="pointer-events-none absolute left-6 flex items-baseline">
+                  <span className="text-lg text-gray-500">Can I take my&nbsp;</span>
+                  <span className="animate-typing-container text-lg text-gray-900 font-medium">
+                    <span className="animate-typing-text [animation-duration:9s] after:animate-caret">laptop</span>
+                  </span>
+                </div>
+              )}
               <Input
                 type="text"
                 value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder="Can I take my"
-                className="h-full w-full rounded-full border border-gray-200 bg-white/80 pl-6 pr-16 text-lg text-gray-900 shadow-lg backdrop-blur-sm focus-visible:ring-0 focus-visible:ring-offset-0"
+                onFocus={() => setShowPlaceholder(false)}
+                onBlur={() => {
+                  if (!query) setShowPlaceholder(true);
+                }}
+                onChange={(e) => {
+                  setQuery(e.target.value)
+                  if(e.target.value) {
+                    setShowPlaceholder(false);
+                  }
+                }}
+                className="h-full w-full rounded-full border border-gray-200 bg-transparent pl-6 pr-16 text-lg text-gray-900 shadow-lg backdrop-blur-sm focus-visible:ring-0 focus-visible:ring-offset-0"
               />
             </div>
             {query && (

@@ -1,3 +1,4 @@
+
 import type {Config} from 'tailwindcss';
 
 export default {
@@ -130,6 +131,25 @@ export default {
             transform: 'translateX(-100%)',
           },
         },
+        'typing-text': {
+          '0%': { 'width': '0', 'content': '\'\'', },
+          '11.11%': { 'width': '6ch', 'content': 'laptop' },
+          '22.22%': { 'width': '6ch', 'content': 'laptop' },
+          '33.33%': { 'width': '0', 'content': 'laptop' },
+          '33.34%': { 'width': '0', 'content': '\'\'', },
+          '44.44%': { 'width': '6ch', 'content': 'pickel' },
+          '55.55%': { 'width': '6ch', 'content': 'pickel' },
+          '66.66%': { 'width': '0', 'content': 'pickel' },
+          '66.67%': { 'width': '0', 'content': '\'\'', },
+          '77.77%': { 'width': '8ch', 'content': 'Tweezers' },
+          '88.88%': { 'width': '8ch', 'content': 'Tweezers' },
+          '100%': { 'width': '0', 'content': 'Tweezers' },
+        },
+        caret: {
+          '0%': { 'border-color': 'transparent' },
+          '50%': { 'border-color': 'currentColor' },
+          '100%': { 'border-color': 'transparent' },
+        },
       },
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
@@ -139,6 +159,8 @@ export default {
           'flip-horizontal-once 1.5s ease-out 1.5s 1 forwards',
         'slide-in-right': 'slide-in-right 0.7s ease-out forwards',
         'slide': 'slide 20s linear infinite',
+        'typing-text': 'typing-text steps(10, end) infinite',
+        'caret': 'caret 1s step-end infinite',
       },
     },
   },
