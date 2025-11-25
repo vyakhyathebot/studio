@@ -76,7 +76,7 @@ export default function Home() {
     setResult(null);
 
     try {
-      const res = await answerTravelQuery({ query: `Can I take my ${query}` });
+      const res = await answerTravelQuery({ query: query });
       setResult({ ...res, type: 'text' });
     } catch (error) {
       console.error(error);
@@ -234,13 +234,12 @@ export default function Home() {
 
           <form onSubmit={handleTextSearch} className="relative w-full">
             <div className="relative flex items-center h-16 w-full">
-              <span className="absolute left-6 text-lg text-gray-500 pointer-events-none">Can I take my </span>
               <Input
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder=""
-                className="h-full w-full rounded-full border border-gray-200 bg-white/80 pl-36 pr-16 text-lg text-gray-900 shadow-lg backdrop-blur-sm focus-visible:ring-0 focus-visible:ring-offset-0"
+                placeholder="What are you carrying?"
+                className="h-full w-full rounded-full border border-gray-200 bg-white/80 pl-6 pr-16 text-lg text-gray-900 shadow-lg backdrop-blur-sm focus-visible:ring-0 focus-visible:ring-offset-0"
               />
             </div>
             {query && (
