@@ -139,7 +139,7 @@ export default {
           // pickel ?
           "24%, 36%": { width: "8ch" },
           "40%": { width: "0" },
-          // Tweezers ?
+          // tweezers ?
           "44%, 56%": { width: "10ch" },
           "60%": { width: "0" },
           // smart watch ?
@@ -151,7 +151,7 @@ export default {
         'typing-content': {
           "0%, 20%": { content: "'laptop ?'" },
           "20.01%, 40%": { content: "'pickel ?'" },
-          "40.01%, 60%": { content: "'Tweezers ?'" },
+          "40.01%, 60%": { content: "'tweezers ?'" },
           "60.01%, 80%": { content: "'smart watch ?'" },
           "80.01%, 100%": { content: "'power bank ?'" },
         },
