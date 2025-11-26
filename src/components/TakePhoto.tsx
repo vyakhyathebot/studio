@@ -166,15 +166,15 @@ const TakePhoto: React.FC<TakePhotoProps> = ({ onPhotoTaken, onBack }) => {
                      <Button
                         size="lg"
                         onClick={handleRetakePhoto}
-                        className="rounded-full h-20 w-20 border-2 border-red-500 bg-red-500/50 hover:bg-red-500/80 text-white"
+                        className="rounded-full h-20 w-20 bg-red-500/80 hover:bg-red-500 text-white flex items-center justify-center"
                         aria-label="Retake Photo"
                     >
-                        <X className="h-8 w-8" />
+                        <X className="h-10 w-10" />
                     </Button>
                     <Button
                         size="lg"
                         onClick={handleConfirmPhoto}
-                        className="rounded-full h-20 w-20 border-2 border-white bg-transparent hover:bg-white/20 text-white"
+                        className="rounded-full h-20 w-20 bg-green-500/80 hover:bg-green-500 text-white flex items-center justify-center"
                         aria-label="Confirm Photo"
                     >
                         <Check className="h-10 w-10" />
@@ -188,13 +188,13 @@ const TakePhoto: React.FC<TakePhotoProps> = ({ onPhotoTaken, onBack }) => {
                             size="lg"
                             onClick={handleTakePhoto}
                             disabled={!hasCameraPermission || isCapturing}
-                            className="rounded-full h-20 w-20 border-4 border-white bg-transparent hover:bg-white/20"
+                            className="rounded-full h-20 w-20 border-4 border-white bg-transparent hover:bg-white/20 text-white"
                             aria-label="Take Photo"
                         >
                             {isCapturing ? (
-                            <Loader2 className="h-8 w-8 animate-spin text-white" />
+                            <Loader2 className="h-8 w-8 animate-spin" />
                             ) : (
-                            <div className="h-16 w-16 rounded-full bg-white"></div>
+                            <Camera className="h-10 w-10" />
                             )}
                         </Button>
                     </div>
