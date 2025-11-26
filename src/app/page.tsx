@@ -243,11 +243,11 @@ export default function Home() {
           <Button
             type="button"
             variant="outline"
-            className="h-16 w-16 flex-shrink-0 rounded-full bg-white border-gray-300 shadow-md transition-transform hover:scale-105 hover:bg-gray-50 animate-slide-in-bounce"
+            className="h-16 w-16 flex-shrink-0 rounded-full bg-white border-gray-300 shadow-md transition-transform hover:scale-105 hover:bg-gray-50"
             onClick={() => setShowCameraOptions(true)}
 aria-label="Search with an image"
           >
-            <Camera className="h-8 w-8 animate-flip-horizontal-once text-gray-900" />
+            <Camera className="h-8 w-8 text-gray-900" />
           </Button>
           
 
