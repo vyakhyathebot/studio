@@ -5,7 +5,7 @@ import React, { useRef, useState, useEffect, useCallback } from 'react';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
-import { ArrowLeft, Loader2, RotateCw, Check, X } from 'lucide-react';
+import { ArrowLeft, Loader2, RotateCw, Check, X, Camera } from 'lucide-react';
 import Image from 'next/image';
 
 interface TakePhotoProps {
@@ -188,16 +188,13 @@ const TakePhoto: React.FC<TakePhotoProps> = ({ onPhotoTaken, onBack }) => {
                             size="lg"
                             onClick={handleTakePhoto}
                             disabled={!hasCameraPermission || isCapturing}
-                            className="rounded-full h-20 w-20 border-4 border-transparent bg-transparent hover:bg-white/20 text-white"
+                            className="rounded-full h-20 w-20 border-4 border-white bg-transparent hover:bg-white/20 text-white"
                             aria-label="Take Photo"
                         >
                             {isCapturing ? (
                             <Loader2 className="h-8 w-8 animate-spin" />
                             ) : (
-                                <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                    <circle cx="32" cy="32" r="30" stroke="white" strokeWidth="2"/>
-                                    <circle cx="32" cy="32" r="26" fill="white" stroke="#6b7280" strokeWidth="4"/>
-                                </svg>
+                                <Camera className="h-10 w-10 text-white" />
                             )}
                         </Button>
                     </div>
