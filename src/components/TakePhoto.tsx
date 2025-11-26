@@ -169,7 +169,7 @@ const TakePhoto: React.FC<TakePhotoProps> = ({ onPhotoTaken, onBack }) => {
                         className="rounded-full h-20 w-20 bg-transparent hover:bg-red-500/20 text-red-500 flex items-center justify-center"
                         aria-label="Retake Photo"
                     >
-                        <X className="h-10 w-10" />
+                        <X className="h-10 w-10 text-red-500" />
                     </Button>
                     <Button
                         size="lg"
@@ -177,7 +177,7 @@ const TakePhoto: React.FC<TakePhotoProps> = ({ onPhotoTaken, onBack }) => {
                         className="rounded-full h-20 w-20 bg-transparent hover:bg-green-500/20 text-white flex items-center justify-center"
                         aria-label="Confirm Photo"
                     >
-                        <Check className="h-10 w-10 text-green-500" />
+                        <Check className="h-10 w-10 text-white" />
                     </Button>
                 </div>
             ) : (
@@ -188,26 +188,15 @@ const TakePhoto: React.FC<TakePhotoProps> = ({ onPhotoTaken, onBack }) => {
                             size="lg"
                             onClick={handleTakePhoto}
                             disabled={!hasCameraPermission || isCapturing}
-                            className="rounded-full h-20 w-20 border-4 border-white bg-transparent hover:bg-white/20 text-white"
+                            className="rounded-full h-20 w-20 border-4 border-transparent bg-transparent hover:bg-white/20 text-white"
                             aria-label="Take Photo"
                         >
                             {isCapturing ? (
                             <Loader2 className="h-8 w-8 animate-spin" />
                             ) : (
-                                <svg
-                                  xmlns="http://www.w3.org/2000/svg"
-                                  width="48"
-                                  height="48"
-                                  viewBox="0 0 24 24"
-                                  fill="none"
-                                  stroke="currentColor"
-                                  strokeWidth="2"
-                                  strokeLinecap="round"
-                                  strokeLinejoin="round"
-                                >
-                                  <circle cx="12" cy="12" r="10" fill="white" />
-                                  <circle cx="12" cy="12" r="9.5" stroke="black" strokeWidth="1" />
-                                  <circle cx="12" cy="12" r="8" fill="white" />
+                                <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <circle cx="32" cy="32" r="30" stroke="white" strokeWidth="2"/>
+                                    <circle cx="32" cy="32" r="26" fill="white" stroke="#6b7280" strokeWidth="4"/>
                                 </svg>
                             )}
                         </Button>
