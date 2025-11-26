@@ -5,7 +5,8 @@ import React, { useRef, useState, useEffect, useCallback } from 'react';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
-import { Camera, ArrowLeft, Loader2, RotateCw } from 'lucide-react';
+import { Camera, ArrowLeft, Loader2, RotateCw, Check, X } from 'lucide-react';
+import Image from 'next/image';
 
 interface TakePhotoProps {
   onPhotoTaken: (imageSrc: string) => void;
@@ -20,6 +21,7 @@ const TakePhoto: React.FC<TakePhotoProps> = ({ onPhotoTaken, onBack }) => {
   const [stream, setStream] = useState<MediaStream | null>(null);
   const [facingMode, setFacingMode] = useState<'user' | 'environment'>('environment');
   const [devices, setDevices] = useState<MediaDeviceInfo[]>([]);
+  const [capturedImage, setCapturedImage] = useState<string | null>(null);
   const { toast } = useToast();
 
   const cleanupStream = useCallback(() => {
@@ -42,9 +44,8 @@ const TakePhoto: React.FC<TakePhotoProps> = ({ onPhotoTaken, onBack }) => {
     let isMounted = true;
 
     const getCameraPermission = async () => {
-      // Clean up any existing stream before starting a new one.
       if (stream) {
-        stream.getTracks().forEach(track => track.stop());
+        cleanupStream();
       }
       
       try {
@@ -71,17 +72,18 @@ const TakePhoto: React.FC<TakePhotoProps> = ({ onPhotoTaken, onBack }) => {
       }
     };
 
-    getCameraPermission();
+    if (!capturedImage) {
+        getCameraPermission();
+    }
 
     return () => {
       isMounted = false;
-      // Use the cleanup function on unmount.
       if (stream) {
-        stream.getTracks().forEach(track => track.stop());
+        cleanupStream();
       }
     };
      // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [facingMode, toast]);
+  }, [facingMode, capturedImage, toast]);
 
   const handleTakePhoto = () => {
     if (videoRef.current && canvasRef.current) {
@@ -93,12 +95,23 @@ const TakePhoto: React.FC<TakePhotoProps> = ({ onPhotoTaken, onBack }) => {
       const context = canvas.getContext('2d');
       if (context) {
         context.drawImage(video, 0, 0, video.videoWidth, video.videoHeight);
-        const dataUrl = canvas.toDataURL('image/jpeg', 0.7);
-        onPhotoTaken(dataUrl);
+        const dataUrl = canvas.toDataURL('image/jpeg', 0.9);
+        setCapturedImage(dataUrl);
       }
-      setTimeout(() => setIsCapturing(false), 1000);
+      setIsCapturing(false);
     }
   };
+
+  const handleConfirmPhoto = () => {
+    if (capturedImage) {
+        cleanupStream();
+        onPhotoTaken(capturedImage);
+    }
+  }
+
+  const handleRetakePhoto = () => {
+    setCapturedImage(null);
+  }
 
   const handleSwitchCamera = () => {
     setFacingMode(prev => (prev === 'user' ? 'environment' : 'user'));
@@ -114,16 +127,22 @@ const TakePhoto: React.FC<TakePhotoProps> = ({ onPhotoTaken, onBack }) => {
   return (
     <div className="fixed inset-0 bg-black flex flex-col items-center justify-center z-50">
       <div className="relative w-full h-full">
-        <video ref={videoRef} className="w-full h-full object-cover" autoPlay muted playsInline />
-        <canvas ref={canvasRef} className="hidden"></canvas>
+        {capturedImage ? (
+           <Image src={capturedImage} alt="Captured image" layout="fill" objectFit="contain" />
+        ) : (
+            <>
+                <video ref={videoRef} className="w-full h-full object-cover" autoPlay muted playsInline />
+                <canvas ref={canvasRef} className="hidden"></canvas>
+            </>
+        )}
         
-        <div className="absolute top-4 left-4">
-          <Button variant="ghost" onClick={handleBack} className="text-white hover:bg-white/20 hover:text-white">
-            <ArrowLeft className="h-6 w-6" />
+        <div className="absolute top-4 left-4 z-10">
+          <Button variant="ghost" onClick={capturedImage ? handleRetakePhoto : handleBack} className="text-white hover:bg-white/20 hover:text-white">
+            {capturedImage ? <X className="h-6 w-6" /> : <ArrowLeft className="h-6 w-6" />}
           </Button>
         </div>
 
-        {hasCameraPermission === null && (
+        {hasCameraPermission === null && !capturedImage && (
           <div className="absolute inset-0 flex items-center justify-center text-white">
             <Loader2 className="mr-2 h-5 w-5 animate-spin" />
             Requesting camera access...
@@ -142,28 +161,52 @@ const TakePhoto: React.FC<TakePhotoProps> = ({ onPhotoTaken, onBack }) => {
         )}
 
         <div className="absolute bottom-0 left-0 right-0 p-4 bg-black/30 flex justify-center items-center">
-            <div className="flex-1"></div>
-            <div className="flex-1 flex justify-center">
-                <Button
-                    size="lg"
-                    onClick={handleTakePhoto}
-                    disabled={!hasCameraPermission || isCapturing}
-                    className="rounded-full h-20 w-20 border-4 border-white bg-transparent hover:bg-white/20"
-                >
-                    {isCapturing ? (
-                    <Loader2 className="h-8 w-8 animate-spin text-white" />
-                    ) : (
-                    <div className="h-16 w-16 rounded-full bg-white"></div>
-                    )}
-                </Button>
-            </div>
-            <div className="flex-1 flex justify-end">
-                {canSwitchCamera && hasCameraPermission && (
-                <Button variant="ghost" onClick={handleSwitchCamera} className="text-white h-12 w-12 rounded-full hover:bg-white/20 hover:text-white">
-                    <RotateCw className="h-6 w-6" />
-                </Button>
-                )}
-            </div>
+            {capturedImage ? (
+                <div className="flex w-full justify-around items-center">
+                     <Button
+                        size="lg"
+                        onClick={handleRetakePhoto}
+                        className="rounded-full h-20 w-20 border-2 border-white bg-transparent hover:bg-white/20 text-white"
+                        aria-label="Retake Photo"
+                    >
+                        <X className="h-8 w-8" />
+                    </Button>
+                    <Button
+                        size="lg"
+                        onClick={handleConfirmPhoto}
+                        className="rounded-full h-20 w-20 border-4 border-green-500 bg-green-500/50 hover:bg-green-500/80 text-white"
+                        aria-label="Confirm Photo"
+                    >
+                        <Check className="h-10 w-10" />
+                    </Button>
+                </div>
+            ) : (
+                <>
+                    <div className="flex-1"></div>
+                    <div className="flex-1 flex justify-center">
+                        <Button
+                            size="lg"
+                            onClick={handleTakePhoto}
+                            disabled={!hasCameraPermission || isCapturing}
+                            className="rounded-full h-20 w-20 border-4 border-white bg-transparent hover:bg-white/20"
+                            aria-label="Take Photo"
+                        >
+                            {isCapturing ? (
+                            <Loader2 className="h-8 w-8 animate-spin text-white" />
+                            ) : (
+                            <div className="h-16 w-16 rounded-full bg-white"></div>
+                            )}
+                        </Button>
+                    </div>
+                    <div className="flex-1 flex justify-end">
+                        {canSwitchCamera && hasCameraPermission && (
+                        <Button variant="ghost" onClick={handleSwitchCamera} className="text-white h-12 w-12 rounded-full hover:bg-white/20 hover:text-white">
+                            <RotateCw className="h-6 w-6" />
+                        </Button>
+                        )}
+                    </div>
+                </>
+            )}
         </div>
       </div>
     </div>
