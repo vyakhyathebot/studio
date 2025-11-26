@@ -13,6 +13,8 @@ import React, { Suspense, useEffect, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 import TakePhoto from '@/components/TakePhoto';
 import { imageCompressionService } from '@/lib/image-compression';
+import { useAnalytics } from '@/firebase';
+import { logEvent } from 'firebase/analytics';
 
 type SearchResult = (AnswerTravelQueryOutput | ImageBasedItemCheckOutput) & { type: 'text' | 'image' };
 
@@ -68,6 +70,7 @@ export default function Home() {
   const [showCameraView, setShowCameraView] = useState(false);
   const [showCameraOptions, setShowCameraOptions] = useState(false);
   const [showPlaceholder, setShowPlaceholder] = useState(true);
+  const analytics = useAnalytics();
 
   const handleTextSearch = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -75,6 +78,13 @@ export default function Home() {
 
     setIsLoading(true);
     setResult(null);
+
+    if (analytics) {
+      logEvent(analytics, 'search', {
+        search_term: query,
+        search_type: 'text',
+      });
+    }
 
     try {
       const res = await answerTravelQuery({ query: query });
@@ -99,6 +109,13 @@ export default function Home() {
     setShowCameraOptions(false);
     setResult(null);
     setQuery(`Searching for item: ${file.name}`);
+
+    if (analytics) {
+      logEvent(analytics, 'search', {
+        search_term: file.name,
+        search_type: 'image',
+      });
+    }
 
     try {
       const photoDataUri = await imageCompressionService.compress(file);
