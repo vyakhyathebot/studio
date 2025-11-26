@@ -5,7 +5,7 @@ import React, { useRef, useState, useEffect, useCallback } from 'react';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
-import { Camera, ArrowLeft, Loader2, RotateCw, Check, X } from 'lucide-react';
+import { ArrowLeft, Loader2, RotateCw, Check, X } from 'lucide-react';
 import Image from 'next/image';
 
 interface TakePhotoProps {
@@ -83,7 +83,7 @@ const TakePhoto: React.FC<TakePhotoProps> = ({ onPhotoTaken, onBack }) => {
       }
     };
      // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [facingMode, capturedImage, toast]);
+  }, [facingMode, capturedImage]);
 
   const handleTakePhoto = () => {
     if (videoRef.current && canvasRef.current) {
@@ -138,7 +138,7 @@ const TakePhoto: React.FC<TakePhotoProps> = ({ onPhotoTaken, onBack }) => {
         
         <div className="absolute top-4 left-4 z-10">
           <Button variant="ghost" onClick={capturedImage ? handleRetakePhoto : handleBack} className="text-white hover:bg-white/20 hover:text-white">
-            {capturedImage ? <X className="h-6 w-6" /> : <ArrowLeft className="h-6 w-6" />}
+            {capturedImage ? <X className="h-6 w-6 text-red-500" /> : <ArrowLeft className="h-6 w-6" />}
           </Button>
         </div>
 
@@ -166,7 +166,7 @@ const TakePhoto: React.FC<TakePhotoProps> = ({ onPhotoTaken, onBack }) => {
                      <Button
                         size="lg"
                         onClick={handleRetakePhoto}
-                        className="rounded-full h-20 w-20 bg-red-500/80 hover:bg-red-500 text-white flex items-center justify-center"
+                        className="rounded-full h-20 w-20 bg-transparent hover:bg-red-500/20 text-red-500 flex items-center justify-center"
                         aria-label="Retake Photo"
                     >
                         <X className="h-10 w-10" />
@@ -174,10 +174,10 @@ const TakePhoto: React.FC<TakePhotoProps> = ({ onPhotoTaken, onBack }) => {
                     <Button
                         size="lg"
                         onClick={handleConfirmPhoto}
-                        className="rounded-full h-20 w-20 bg-green-500/80 hover:bg-green-500 text-white flex items-center justify-center"
+                        className="rounded-full h-20 w-20 bg-transparent hover:bg-green-500/20 text-white flex items-center justify-center"
                         aria-label="Confirm Photo"
                     >
-                        <Check className="h-10 w-10" />
+                        <Check className="h-10 w-10 text-green-500" />
                     </Button>
                 </div>
             ) : (
@@ -194,7 +194,21 @@ const TakePhoto: React.FC<TakePhotoProps> = ({ onPhotoTaken, onBack }) => {
                             {isCapturing ? (
                             <Loader2 className="h-8 w-8 animate-spin" />
                             ) : (
-                            <Camera className="h-10 w-10" />
+                                <svg
+                                  xmlns="http://www.w3.org/2000/svg"
+                                  width="48"
+                                  height="48"
+                                  viewBox="0 0 24 24"
+                                  fill="none"
+                                  stroke="currentColor"
+                                  strokeWidth="2"
+                                  strokeLinecap="round"
+                                  strokeLinejoin="round"
+                                >
+                                  <circle cx="12" cy="12" r="10" fill="white" />
+                                  <circle cx="12" cy="12" r="9.5" stroke="black" strokeWidth="1" />
+                                  <circle cx="12" cy="12" r="8" fill="white" />
+                                </svg>
                             )}
                         </Button>
                     </div>
