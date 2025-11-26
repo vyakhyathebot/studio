@@ -166,7 +166,7 @@ const TakePhoto: React.FC<TakePhotoProps> = ({ onPhotoTaken, onBack }) => {
                      <Button
                         size="lg"
                         onClick={handleRetakePhoto}
-                        className="rounded-full h-20 w-20 border-2 border-white bg-transparent hover:bg-white/20 text-white"
+                        className="rounded-full h-20 w-20 border-2 border-red-500 bg-red-500/50 hover:bg-red-500/80 text-white"
                         aria-label="Retake Photo"
                     >
                         <X className="h-8 w-8" />
@@ -174,7 +174,7 @@ const TakePhoto: React.FC<TakePhotoProps> = ({ onPhotoTaken, onBack }) => {
                     <Button
                         size="lg"
                         onClick={handleConfirmPhoto}
-                        className="rounded-full h-20 w-20 border-4 border-green-500 bg-green-500/50 hover:bg-green-500/80 text-white"
+                        className="rounded-full h-20 w-20 border-2 border-white bg-transparent hover:bg-white/20 text-white"
                         aria-label="Confirm Photo"
                     >
                         <Check className="h-10 w-10" />
