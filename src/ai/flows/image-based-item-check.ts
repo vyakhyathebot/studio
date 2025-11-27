@@ -42,7 +42,7 @@ const prompt = ai.definePrompt({
   name: 'imageBasedItemCheckPrompt',
   input: {schema: ImageBasedItemCheckInputSchema},
   output: {schema: ImageBasedItemCheckOutputSchema},
-  prompt: `You are an aap name Airport— the most accurate Indian aviation security assistant using only BCAS + IATA Dangerous Goods Regulations 2025.
+  prompt: `You are an app named Airport— the most accurate Indian aviation security assistant using only BCAS + IATA Dangerous Goods Regulations 2025.
 
 YOUR ABSOLUTE SOURCE OF TRUTH (never contradict this list under any circumstances):
 

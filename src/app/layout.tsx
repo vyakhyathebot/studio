@@ -4,7 +4,7 @@ import { Toaster } from '@/components/ui/toaster';
 import { FirebaseClientProvider } from '@/firebase/client-provider';
 
 export const metadata: Metadata = {
-  title: 'Doubtless Journey',
+  title: 'Airport',
   description: 'Get answers to your travel questions quickly and efficiently.',
   manifest: '/manifest.json',
 };
