@@ -72,6 +72,18 @@ export default function Home() {
   const [showPlaceholder, setShowPlaceholder] = useState(true);
   const analytics = useAnalytics();
 
+  useEffect(() => {
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/service-worker.js').then(registration => {
+          console.log('ServiceWorker registration successful with scope: ', registration.scope);
+        }, err => {
+          console.log('ServiceWorker registration failed: ', err);
+        });
+      });
+    }
+  }, []);
+
   const handleTextSearch = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!query.trim() || isLoading) return;
